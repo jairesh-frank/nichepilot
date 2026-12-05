@@ -1,6 +1,11 @@
 name: NichePilot weekly research
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
   workflow_dispatch:
   schedule:
     - cron: "30 2 * * 1"
@@ -27,6 +32,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run public-source research
         run: python researcher.py
+      - name: Research open-source alternatives
+        run: python competitor_research.py
       - name: Commit updated report and website
         run: |
           git config user.name "github-actions[bot]"
