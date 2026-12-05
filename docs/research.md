@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 19:28 UTC
+Generated: 2026-12-05 19:29 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
-Recent unique discussion threads collected: 117
+Recent unique discussion threads collected: 115
 Candidate problem threads after filtering: 40
-Filtered out as weak / generic mentions: 77
+Filtered out as weak / generic mentions: 75
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -578,8 +578,8 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 244 recent records across 103 threads; 8 successful queries
-- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 295
+- Hacker News: 245 recent records across 101 threads; 8 successful queries
+- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
 
 No source-fetch errors were recorded.
 
