@@ -14,7 +14,8 @@ NichePilot is a free, scheduled research aid that screens recent public discussi
 - Extracts the strongest problem sentence directly from the source text; it does not generate or rewrite the user's statement.
 - Reports possible user context, workaround type, evidence strength, and source links for human review.
 - Generates `docs/research.md` and `docs/index.html`.
-- Runs weekly on Monday at 02:30 UTC (08:00 India time) and can be triggered manually.
+- Runs a bounded public GitHub repository search for open-source alternatives to up to three top-ranked specific problem families.
+- Runs automatically on relevant pushes to `main` (docs-only commits are ignored), weekly on Monday at 02:30 UTC (08:00 India time), and manually.
 - Retries transient HTTP throttles/server errors with a small bounded budget, honours `Retry-After`, and surfaces Stack Exchange API-level errors.
 - Uses only Python's standard library. No API keys, paid APIs, or third-party Python packages are required.
 
@@ -22,7 +23,7 @@ NichePilot is a free, scheduled research aid that screens recent public discussi
 
 NichePilot is not an AI model, market survey, customer interview, competitor crawler, or proof of demand. The problem-family classifier uses explicit keyword rules and can miss or misclassify discussions. An extracted sentence is source text, not verified customer research. Its priority index helps decide what to inspect; it is not a market-demand, revenue, or willingness-to-pay score.
 
-The current sources are biased toward technical public discussions. Human validation is required: inspect original discussions, research existing alternatives, speak to likely users, and establish whether they already spend time or money solving the issue before building a product.
+The GitHub lookup covers open-source repository candidates only; it is not a complete commercial competitor search, and stars are not customers or revenue. The current sources are biased toward technical public discussions. Human validation is required: inspect original discussions, research existing alternatives, speak to likely users, and establish whether they already spend time or money solving the issue before building a product.
 
 ## Run locally
 

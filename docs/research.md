@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 19:10 UTC
+Generated: 2026-12-05 19:28 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
-Recent unique discussion threads collected: 120
-Candidate problem threads after filtering: 41
-Filtered out as weak / generic mentions: 79
+Recent unique discussion threads collected: 117
+Candidate problem threads after filtering: 40
+Filtered out as weak / generic mentions: 77
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -24,20 +24,20 @@ Filtered out as weak / generic mentions: 79
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
+| Scheduling and appointment coordination | Personal productivity | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
-| Scheduling and appointment coordination | Personal productivity | 29/100 | 2 | 2 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 22/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Personal productivity | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
@@ -222,6 +222,18 @@ Filtered out as weak / generic mentions: 79
   - Buying evidence: none detected
   - Excerpt: You have reduced my comment to such a ridiculous one-liner, that this is my last reply to you in this discussion. > The tl;dr of that argument is basically that cloud AI compute consumers are an exploited class needing protection. Not at all. The same way "civilian" and professional car drivers are not exploited class 
 
+### Scheduling and appointment coordination — Personal productivity — Low evidence coverage
+
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
+- **[Google Play Integrity locks out alternative operating systems](https://news.ycombinator.com/item?id=50773467)** — Hacker News comment; 2026-12-05; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I've recently encountered several apps that I can't use because they require installation thru the Play store.
+  - Problem signals: not clear
+  - Workaround: multiple tools
+  - Buying evidence: none detected
+  - Excerpt: This bullshittery doesn't just impact alternative operating systems. I've never logged-in to Google Play and "side loaded" (read: installed) all the software on my Android phones myself. I expressly moved to the Android platform a few years ago because I could install and maintain software like I do on a PC. I've recen
+
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -274,25 +286,6 @@ Filtered out as weak / generic mentions: 79
   - Buying evidence: none detected
   - Excerpt: How do I get the location of a Node dependency's executable/script? For example, let's say I am building a React Native app and want to know exactly what expo start does, and where it is located. Is there a way to get the location of the script from within the bash terminal in VS Code and to see exactly what it does, o
 
-### Scheduling and appointment coordination — Personal productivity — Low evidence coverage
-
-- Distinct discussion threads: 2; named workarounds: 1; explicit buying signals: 0
-
-- **[Google Play Integrity locks out alternative operating systems](https://news.ycombinator.com/item?id=50773467)** — Hacker News comment; 2026-12-05; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I've recently encountered several apps that I can't use because they require installation thru the Play store.
-  - Problem signals: not clear
-  - Workaround: multiple tools
-  - Buying evidence: none detected
-  - Excerpt: This bullshittery doesn't just impact alternative operating systems. I've never logged-in to Google Play and "side loaded" (read: installed) all the software on my Android phones myself. I expressly moved to the Android platform a few years ago because I could install and maintain software like I do on a PC. I've recen
-- **[AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment](https://news.ycombinator.com/item?id=50776409)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I mean we will look the other way as backdoor deals transfer high end GPUs to China and inflate the stock market.
-  - Problem signals: missing solution
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: 1) But we have to compete with China nothing is more important than that. I mean we will look the other way as backdoor deals transfer high end GPUs to China and inflate the stock market. But we must compete with China. 2) But AI is inevitable there is no way to stop progress. There is no historical precedent to consid
-
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -306,19 +299,6 @@ Filtered out as weak / generic mentions: 79
   - Buying evidence: none detected
   - Excerpt: I am actually very thankful for let's encrypt. Before that, setting up https for a website was... Annoying to say the least. The expensive, manual, tedious process ... I remember being like "http" is good enough. It's not like we have any sensitive data on our websites. Now, i don't even remember how long ago i set up 
 
-### Unclassified — review manually — Personal productivity — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[My OpenAI Dot made a discovery without me asking](https://news.ycombinator.com/item?id=50773479)** — Hacker News comment; 2026-12-05; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access.
-  - Problem signals: reliability, missing solution
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access. I wasn't even able to add just Google Calendar events. Apple calendar seems even worse, requiring an App Password flow where I don't know if any fine-grained permissions 
-
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -331,6 +311,19 @@ Filtered out as weak / generic mentions: 79
   - Workaround: not identified
   - Buying evidence: none detected
   - Excerpt: I've been locked out of the admin account for one of my Microsoft 365 tenants for 72 hours now because I misconfigured MFA settings, and I've been unable to reach a human being to fix this problem. If you call Microsoft's technical support number, the robot asks if you are calling about a home or business user, I say b
+
+### Unclassified — review manually — Personal productivity — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[My OpenAI Dot made a discovery without me asking](https://news.ycombinator.com/item?id=50773479)** — Hacker News comment; 2026-12-05; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access.
+  - Problem signals: reliability, missing solution
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access. I wasn't even able to add just Google Calendar events. Apple calendar seems even worse, requiring an App Password flow where I don't know if any fine-grained permissions 
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -384,19 +377,6 @@ Filtered out as weak / generic mentions: 79
   - Buying evidence: none detected
   - Excerpt: Wasn't iOS 27 supposed to be the big fix release? Not only doesn't it fix shit, it introduce new bugs you run into pretty soon. The worst is probably text input that had been broken for a long time, especially if you need to communicate in English without it being your primary language. It now has a faulty state model 
 
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[FreeHand](https://news.ycombinator.com/item?id=50773317)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions.
-  - Problem signals: workflow friction
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions. I cannot even fathom paying for my usage in API prices, so that’s out of the question. It also means, though, I can never try tools like these…
-
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -409,6 +389,19 @@ Filtered out as weak / generic mentions: 79
   - Workaround: not identified
   - Buying evidence: none detected
   - Excerpt: I'll try a really simplified 'mechanical' analogy for this which I think is a way for people to think about it. Imagine I, a 19th century Mechanical Engineer for a bank vault, made a type of combination safe lock where you had to provide three 2-digit numbers in the typical spin right-left-right again sequence to unloc
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[FreeHand](https://news.ycombinator.com/item?id=50773317)** — Hacker News comment; 2026-12-05; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions.
+  - Problem signals: workflow friction
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions. I cannot even fathom paying for my usage in API prices, so that’s out of the question. It also means, though, I can never try tools like these…
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -585,8 +578,8 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 242 recent records across 106 threads; 8 successful queries
-- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
+- Hacker News: 244 recent records across 103 threads; 8 successful queries
+- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 295
 
 No source-fetch errors were recorded.
 
@@ -612,3 +605,22 @@ No source-fetch errors were recorded.
 - The problem statement is selected from an original source sentence; it is not an AI-generated interpretation.
 - No LLM, paid API, market-size provider, or automated competitor crawler is used.
 - API search results are not representative of the global market and skew toward technical discussions.
+
+<!-- NICHEPILOT_OPEN_SOURCE_ALTERNATIVES_START -->
+## Open-source alternatives to inspect
+
+Limited public GitHub matches for specific problem families. This is not a complete competitor search. Stars are not users, customers, product quality, or revenue.
+
+Families searched: 2 · Successful searches: 2 · Matches: 0
+
+### Spreadsheet and CSV data cleanup
+
+No relevant repository returned by this limited search.
+
+
+### Scheduling and appointment coordination
+
+No relevant repository returned by this limited search.
+
+
+<!-- NICHEPILOT_OPEN_SOURCE_ALTERNATIVES_END -->
