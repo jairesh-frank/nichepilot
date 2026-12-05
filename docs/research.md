@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
 Generated: 2026-12-05 19:36 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
-Recent unique discussion threads collected: 116
-Candidate problem threads after filtering: 40
-Filtered out as weak / generic mentions: 76
+Recent unique discussion threads collected: 113
+Candidate problem threads after filtering: 39
+Filtered out as weak / generic mentions: 74
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -32,7 +32,6 @@ Filtered out as weak / generic mentions: 76
 | Unclassified — review manually | Other / needs review | 22/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Personal productivity | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
@@ -369,19 +368,6 @@ Filtered out as weak / generic mentions: 76
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Disk Utility needs loving care and attention](https://news.ycombinator.com/item?id=50690047)** — Hacker News comment; 2026-11-29; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: Here's my short list ("shirt lust" before manual correction) for further bugs: If you open/preview a file from Files, when you close it, Preview now always insists on asking stupid question in a second dialogue WTF?
-  - Problem signals: repetitive work, reliability
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: Wasn't iOS 27 supposed to be the big fix release? Not only doesn't it fix shit, it introduce new bugs you run into pretty soon. The worst is probably text input that had been broken for a long time, especially if you need to communicate in English without it being your primary language. It now has a faulty state model 
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
 - **[Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://news.ycombinator.com/item?id=50776355)** — Hacker News comment; 2026-12-05; evidence 3/10
   - Possible user context: Not clear from the discussion
   - Source problem statement: I'll try a really simplified 'mechanical' analogy for this which I think is a way for people to think about it.
@@ -578,7 +564,7 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 246 recent records across 102 threads; 8 successful queries
+- Hacker News: 242 recent records across 99 threads; 8 successful queries
 - Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
 
 No source-fetch errors were recorded.
