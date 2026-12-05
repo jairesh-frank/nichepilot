@@ -230,7 +230,7 @@
         setFeedback("Tool link copied. You can share it publicly wherever useful tools are welcome.", false);
       } catch (_error) {
         setFeedback("Clipboard access is unavailable. Copy the page URL from the address bar.", true);
-        root.document.getElementById("intro-message").hidden = false;
+        
       }
     });
   });
