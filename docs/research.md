@@ -1,5 +1,5 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 19:36 UTC
+Generated: 2026-12-05 19:38 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
 Recent unique discussion threads collected: 113
 Candidate problem threads after filtering: 39
@@ -565,7 +565,7 @@ No direct buying-language patterns were detected in the selected candidate threa
 ## Collection status
 
 - Hacker News: 242 recent records across 99 threads; 8 successful queries
-- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
+- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 298
 
 No source-fetch errors were recorded.
 
