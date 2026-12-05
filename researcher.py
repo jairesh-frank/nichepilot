@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""NichePilot v2: evidence-led problem discovery using free public APIs.
+"""NichePilot v3: filter public discussion data into inspectable problem evidence.
 
-No API keys, paid services, or third-party Python packages are required.
-This is a research aid, not an AI model or proof of customer demand.
+Uses only Python's standard library and public Hacker News / Stack Exchange APIs.
+This is a heuristic research aid, not proof of demand, willingness to pay, or revenue.
 """
 from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import time
 import urllib.parse
@@ -18,28 +19,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
-USER_AGENT = "NichePilotResearch/2.0 (public research; contact: repository owner)"
+USER_AGENT = "NichePilotResearch/3.0 (public API research; see github.com/jairesh-frank/nichepilot)"
 DAYS_BACK = 30
-MAX_HN_PER_QUERY = 30
-MAX_SE_PER_QUERY = 20
+MAX_HN_PER_QUERY = 40
+MAX_SE_PER_QUERY = 30
 
-# Queries deliberately target descriptions of friction, not broad trend words.
-HN_QUERIES = [
+HN_QUERIES = (
     "wish there was",
     "looking for a tool",
-    "how do you manage",
-    "alternative to",
-    "takes hours",
     "manual process",
-    "frustrating",
-    "spreadsheet workflow",
-]
-SE_QUERIES = [
+    "takes hours",
+    "tedious workflow",
+    "how do you manage",
+    "copy paste manually",
+    "alternative to",
+)
+SE_QUERIES = (
     "manual process",
     "takes too long",
-    "alternative tool",
     "automate workflow",
-]
+    "looking for tool",
+)
 
 STOPWORDS = set("""
 a an the and or but if then than so to of in on for from with by at as is are was were
@@ -50,76 +50,167 @@ more most less many much very really also only own same other another some any a
 there here have has had having get gets got use used using make makes made build builds
 built need needs needed want wants wanted looking find found think thought know knows
 work works worked working thing things tool tools app apps software service services
+using via per etc example examples question answer help issue problem questions
 """.split())
 
 PAIN_PATTERNS = {
-    "repetitive work": r"\b(manual|repetitive|copy.?paste|duplicate|tedious|busywork)\b",
-    "time waste": r"\b(takes? (?:hours?|days?|forever)|too long|time.?consuming|waste(?:s|d)? time)\b",
-    "missing solution": r"\b(wish there (?:was|were)|does(?:n't| not) exist|no (?:good )?(?:tool|app|way)|looking for (?:a )?(?:tool|app|way))\b",
-    "workflow friction": r"\b(frustrat(?:ing|ed)|painful|annoying|clunky|difficult to|struggle|pain point)\b",
-    "cost friction": r"\b(expensive|overpriced|costs? too much|too expensive|pricing)\b",
-    "reliability": r"\b(broken|unreliable|keeps failing|fails? to|buggy|error)\b",
-}
-WORKAROUND_RE = re.compile(r"\b(spreadsheet|excel|google sheets|workaround|script|manually|copy.?paste|hack together|zapier)\b", re.I)
-PAYMENT_RE = re.compile(r"\b(willing to pay|pay for|paid tool|budget|pricing|subscription|costs? \$|per month)\b", re.I)
-URGENCY_RE = re.compile(r"\b(urgent|deadline|blocked|can't ship|cannot ship|business critical|losing customers)\b", re.I)
-
-CATEGORIES = {
-    "Developer workflows": r"\b(api|developer|deploy|debug|code|github|database|software|terminal|ci/cd)\b",
-    "Small-business operations": r"\b(invoice|customer|client|booking|inventory|shop|small business|freelanc|crm|appointment)\b",
-    "Research and information": r"\b(research|source|citation|document|pdf|search|knowledge|notes|information)\b",
-    "Education and learning": r"\b(student|teacher|course|learn|learning|homework|classroom|study|education)\b",
-    "Data and spreadsheets": r"\b(csv|spreadsheet|excel|google sheets|data cleaning|dashboard|reporting)\b",
-    "Personal productivity": r"\b(task|calendar|schedule|habit|focus|attention|productivity|reminder)\b",
-    "Other / needs review": r".*",
+    "repetitive work": r"\b(manual(?:ly)?|repetitive|copy[ -]?paste|duplicate|tedious|busywork)\b",
+    "time waste": r"\b(takes? (?:too )?(?:many )?(?:hours?|days?)|too long|time[ -]?consuming|waste(?:s|d)? time|spend\w* hours?)\b",
+    "workflow friction": r"\b(frustrat\w*|painful|annoying|clunky|struggl\w*|pain point|hard to manage)\b",
+    "reliability": r"\b(broken|unreliable|keeps? failing|fails? to|buggy|error|does(?:n't| not) work|unable to)\b",
+    "missing solution": r"\b(wish there (?:was|were)|no (?:good )?(?:tool|app|way)|looking for (?:a |an )?(?:tool|app|way)|does(?:n't| not) exist)\b",
+    "cost friction": r"\b(expensive|overpriced|costs? too much|too expensive)\b",
 }
 
-def fetch_json(url: str, timeout: int = 20):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
+# A workaround is recorded only when the post names a concrete method or substitute.
+WORKAROUND_PATTERNS = {
+    "spreadsheet": r"\b(spreadsheet|excel|google sheets)\b",
+    "manual steps": r"\b(manually|by hand|copy[ -]?paste|retype|re-?enter)\b",
+    "custom script": r"\b(script|custom code|in-house tool|home ?grown)\b",
+    "automation glue": r"\b(zapier|make\.com|ifttt|power automate)\b",
+    "email / messaging": r"\b(email chain|email thread|whatsapp|slack message)\b",
+    "multiple tools": r"\b(multiple tools|several apps|switch between|different systems)\b",
+    "workaround stated": r"\b(workaround|hack together|work around)\b",
+}
+
+# Deliberately strict: "pricing" or "expensive" alone is NOT a buying signal.
+BUYING_PATTERNS = (
+    r"\b(willing to pay|would pay|ready to pay)\b",
+    r"\b(budget(?:ed)? (?:for|of)\s*(?:\$|₹|£|€)?\s*\d+)\b",
+    r"\b(?:pay|paying)\s*(?:\$|₹|£|€)\s*\d+(?:[.,]\d+)?\s*(?:per month|/month|monthly)?\b",
+    r"\b(?:looking for|need|want) a paid (?:tool|service|solution|app)\b",
+    r"\bwe currently pay\b",
+)
+URGENCY_RE = re.compile(
+    r"\b(urgent|deadline|blocked|can't ship|cannot ship|business critical|losing customers|miss(?:ed|ing) deadline)\b",
+    re.I,
+)
+
+# Generic mentions like "customers", "pricing", or "software" are not sufficient.
+CATEGORY_PATTERNS = (
+    ("Small-business operations", r"\b(invoice|invoicing|bookkeep\w*|inventory|stock control|appointment|booking|crm|purchase order|quotation|freelanc\w*|small business)\b"),
+    ("Data and spreadsheets", r"\b(csv|spreadsheet|excel|google sheets|data cleaning|pivot table)\b"),
+    ("Education and learning", r"\b(student|teacher|lecturer|coursework|homework|classroom|curriculum|exam preparation|learning platform)\b"),
+    ("Research and information", r"\b(citation|bibliography|academic paper|research paper|source tracking|pdf annotation|document search|knowledge base)\b"),
+    ("Personal productivity", r"\b(calendar|scheduling|reminder|task management|meeting notes|personal workflow|time tracking)\b"),
+    ("Developer workflows", r"\b(api|developer|deploy\w*|debug\w*|code|github|database|software|terminal|ci/cd|compiler|build process|git)\b"),
+)
+
+ROLE_PATTERNS = (
+    ("software developer / engineer", r"\b(developer|software engineer|programmer|devops|backend|frontend)\b"),
+    ("small-business operator", r"\b(small business|shop owner|business owner|our store|my store|my company)\b"),
+    ("freelancer / consultant", r"\b(freelanc\w*|consultant|client work)\b"),
+    ("student / educator", r"\b(student|teacher|lecturer|professor|classroom)\b"),
+    ("researcher / analyst", r"\b(researcher|research analyst|data analyst|analyst)\b"),
+    ("IT / systems administrator", r"\b(sysadmin|system administrator|it administrator|network administrator)\b"),
+)
+
+PERSONAL_PROBLEM_RE = re.compile(
+    r"\b(?:i|we|my team|our team|my company|our company|in my experience|in our experience)\b"
+    r".{0,120}\b(?:need|want|have to|can't|cannot|couldn't|struggl\w*|try(?:ing)?|spend\w*|waste\w*|"
+    r"manually|looking for|wish|keep|keeps|fail\w*|broken|too much|too long|annoy\w*|frustrat\w*|tedious|"
+    r"retype|copy[ -]?paste|workaround)\b",
+    re.I,
+)
+DIRECT_PROBLEM_RE = re.compile(
+    r"\b(?:wish there (?:was|were)|looking for (?:a |an |some )?(?:tool|app|way|solution)|"
+    r"is there (?:a |any )?way to|how can i|how do i|how to automate|unable to|does(?:n't| not) work|"
+    r"error when|fails? when|can't (?:find|manage|track|automate|sync|export|import))\b",
+    re.I,
+)
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def to_utc(value) -> datetime | None:
+    """Parse Stack Exchange epoch seconds or ISO timestamps into aware UTC."""
+    if value is None or value == "":
+        return None
+    try:
+        if isinstance(value, (int, float)) or (isinstance(value, str) and value.isdigit()):
+            return datetime.fromtimestamp(float(value), timezone.utc)
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc)
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
+def is_recent(value, cutoff: datetime, now: datetime | None = None) -> bool:
+    parsed = to_utc(value)
+    upper = now or utc_now()
+    return parsed is not None and cutoff <= parsed <= upper
+
+
+def fetch_json(url: str, timeout: int = 25):
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8", "replace"))
+
 
 def clean_text(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", value or "")
     value = html.unescape(value)
     return re.sub(r"\s+", " ", value).strip()
 
-def get_hn_items(errors):
-    items = {}
-    cutoff = int((datetime.now(timezone.utc) - timedelta(days=DAYS_BACK)).timestamp())
+
+def collect_hacker_news(errors: list[str], metrics: dict, cutoff: datetime, now: datetime):
+    items: dict[str, dict] = {}
+    cutoff_epoch = int(cutoff.timestamp())
+    metrics["Hacker News"] = {"queries": 0, "items": 0, "threads": 0}
+
     for query in HN_QUERIES:
         params = urllib.parse.urlencode({
             "query": query,
             "tags": "comment",
-            "numericFilters": f"created_at_i>{cutoff}",
+            "numericFilters": f"created_at_i>{cutoff_epoch}",
             "hitsPerPage": MAX_HN_PER_QUERY,
         })
         url = "https://hn.algolia.com/api/v1/search_by_date?" + params
         try:
             payload = fetch_json(url)
+            metrics["Hacker News"]["queries"] += 1
             for hit in payload.get("hits", []):
                 text = clean_text(hit.get("comment_text") or "")
-                title = clean_text(hit.get("story_title") or "")
-                if not text or len(text) < 35:
+                if len(text) < 45 or not is_recent(hit.get("created_at_i"), cutoff, now):
                     continue
-                object_id = str(hit.get("objectID", ""))
+                object_id = str(hit.get("objectID") or "")
                 if not object_id:
                     continue
+                story_id = str(hit.get("story_id") or object_id)
                 items["hn:" + object_id] = {
-                    "source": "Hacker News comments",
-                    "title": title or "Hacker News discussion",
-                    "text": text[:1800],
+                    "source": "Hacker News",
+                    "source_label": "Hacker News comment",
+                    "title": clean_text(hit.get("story_title") or "Hacker News discussion"),
+                    "text": text[:2400],
                     "url": "https://news.ycombinator.com/item?id=" + object_id,
-                    "created": hit.get("created_at", ""),
+                    "created": hit.get("created_at_i"),
                     "engagement": int(hit.get("points") or 0),
+                    "thread_id": "hn-story:" + story_id,
+                    "author_id": str(hit.get("author") or ""),
+                    "tags": [],
                 }
-            time.sleep(0.25)
-        except Exception as exc:
+            time.sleep(0.3)
+        except Exception as exc:  # API/network failures are reported, never hidden.
             errors.append(f"Hacker News query '{query}': {type(exc).__name__}: {exc}")
+
+    metrics["Hacker News"]["items"] = len(items)
+    metrics["Hacker News"]["threads"] = len({x["thread_id"] for x in items.values()})
     return list(items.values())
 
-def get_stackexchange_items(errors):
-    items = {}
+
+def collect_stackexchange(errors: list[str], metrics: dict, cutoff: datetime, now: datetime):
+    items: dict[str, dict] = {}
+    metrics["Stack Overflow"] = {"queries": 0, "items": 0, "threads": 0, "quota_remaining": None}
+    from_epoch = int(cutoff.timestamp())
+    to_epoch = int(now.timestamp())
+
     for query in SE_QUERIES:
         params = urllib.parse.urlencode({
             "order": "desc",
@@ -127,203 +218,379 @@ def get_stackexchange_items(errors):
             "q": query,
             "site": "stackoverflow",
             "pagesize": MAX_SE_PER_QUERY,
+            "fromdate": from_epoch,
+            "todate": to_epoch,
             "filter": "withbody",
         })
         url = "https://api.stackexchange.com/2.3/search/advanced?" + params
         try:
             payload = fetch_json(url)
-            for q in payload.get("items", []):
-                qid = str(q.get("question_id", ""))
-                if not qid:
+            metrics["Stack Overflow"]["queries"] += 1
+            if "quota_remaining" in payload:
+                metrics["Stack Overflow"]["quota_remaining"] = payload.get("quota_remaining")
+            for question in payload.get("items", []):
+                question_id = str(question.get("question_id") or "")
+                created = question.get("creation_date")
+                # Enforce the window locally as well as in API parameters.
+                if not question_id or not is_recent(created, cutoff, now):
                     continue
-                body = clean_text(q.get("body", ""))
-                items["se:" + qid] = {
+                body = clean_text(question.get("body", ""))
+                title = clean_text(question.get("title", ""))
+                items["se:" + question_id] = {
                     "source": "Stack Overflow",
-                    "title": clean_text(q.get("title", "")),
-                    "text": body[:1800],
-                    "url": q.get("link", ""),
-                    "created": datetime.fromtimestamp(q.get("creation_date", 0), timezone.utc).isoformat(),
-                    "engagement": int(q.get("score") or 0),
-                    "answers": int(q.get("answer_count") or 0),
-                    "tags": q.get("tags", [])[:8],
+                    "source_label": "Stack Overflow question",
+                    "title": title,
+                    "text": body[:2400],
+                    "url": question.get("link", ""),
+                    "created": created,
+                    "engagement": int(question.get("score") or 0),
+                    "answers": int(question.get("answer_count") or 0),
+                    "thread_id": "se-question:" + question_id,
+                    "author_id": str((question.get("owner") or {}).get("user_id") or ""),
+                    "tags": question.get("tags", [])[:10],
                 }
-            time.sleep(0.25)
+            backoff = int(payload.get("backoff") or 0)
+            if backoff > 0:
+                time.sleep(backoff)
+            else:
+                time.sleep(0.35)
         except Exception as exc:
-            errors.append(f"Stack Exchange query '{query}': {type(exc).__name__}: {exc}")
+            errors.append(f"Stack Overflow query '{query}': {type(exc).__name__}: {exc}")
+
+    metrics["Stack Overflow"]["items"] = len(items)
+    metrics["Stack Overflow"]["threads"] = len({x["thread_id"] for x in items.values()})
     return list(items.values())
 
-def classify(text: str) -> str:
-    for name, pattern in CATEGORIES.items():
-        if re.search(pattern, text, re.I):
-            return name
-    return "Other / needs review"
 
-def analyse_item(item):
-    combined = (item["title"] + " " + item["text"]).lower()
+def classify(item: dict, combined: str) -> str:
+    # Tags are more precise for Stack Overflow than incidental words in long bodies.
+    tags = " ".join(item.get("tags", []))
+    # Prefer title and API tags over incidental terms deep in a long discussion.
+    focused_text = (item.get("title", "") + " " + tags).lower()
+    for name, pattern in CATEGORY_PATTERNS:
+        if re.search(pattern, focused_text, re.I):
+            return name
+    for name, pattern in CATEGORY_PATTERNS:
+        if re.search(pattern, combined[:1000], re.I):
+            return name
+    return "Developer workflows" if item.get("source") == "Stack Overflow" else "Other / needs review"
+
+
+def infer_user_context(combined: str) -> str:
+    for label, pattern in ROLE_PATTERNS:
+        if re.search(pattern, combined, re.I):
+            return label
+    return "Not clear from the discussion"
+
+
+def matched_workarounds(combined: str) -> list[str]:
+    return [label for label, pattern in WORKAROUND_PATTERNS.items() if re.search(pattern, combined, re.I)]
+
+
+def analyse_item(item: dict) -> dict:
+    combined = (item.get("title", "") + " " + item.get("text", "")).lower()
     pain = [name for name, pattern in PAIN_PATTERNS.items() if re.search(pattern, combined, re.I)]
-    workaround = bool(WORKAROUND_RE.search(combined))
-    payment = bool(PAYMENT_RE.search(combined))
+    workarounds = matched_workarounds(combined)
+    buying_signals = [pattern for pattern in BUYING_PATTERNS if re.search(pattern, combined, re.I)]
+    personal_frame = bool(PERSONAL_PROBLEM_RE.search(combined))
+    direct_frame = bool(DIRECT_PROBLEM_RE.search(combined))
+    # Require a concrete problem frame, not just a negative adjective in a news discussion.
+    problem_frame = (personal_frame or direct_frame) and bool(pain or workarounds)
+    if item.get("source") == "Hacker News":
+        # Comments need an identifiable first-person or direct request context.
+        problem_frame = problem_frame and (personal_frame or bool(re.search(r"\b(?:looking for|wish there|is there a way|how do i)\b", combined, re.I)))
+
     urgency = bool(URGENCY_RE.search(combined))
+    score = min(
+        10,
+        (2 if problem_frame else 0)
+        + min(3, len(pain))
+        + (2 if workarounds else 0)
+        + (2 if buying_signals else 0)
+        + (1 if urgency else 0),
+    )
     item.update({
         "pain_signals": pain,
-        "workaround": workaround,
-        "payment_signal": payment,
+        "workarounds": workarounds,
+        "payment_signal": bool(buying_signals),
+        "payment_evidence": "explicit buying language" if buying_signals else "none detected",
         "urgency_signal": urgency,
-        "category": classify(combined),
+        "personal_frame": personal_frame,
+        "problem_frame": problem_frame,
+        "category": classify(item, combined),
+        "possible_user": infer_user_context(combined),
+        "evidence_score": score,
+        "actionable": problem_frame and score >= 3,
     })
-    # Transparent heuristic only: not a willingness-to-pay or market-size estimate.
-    item["evidence_score"] = min(10, len(pain) * 2 + int(workaround) * 2 + int(payment) + int(urgency))
     return item
 
-def make_clusters(items):
-    groups = defaultdict(list)
+
+def deduplicate_threads(items: list[dict]) -> list[dict]:
+    """Keep one strongest report per discussion thread to avoid counting replies as customers."""
+    selected: dict[str, dict] = {}
     for item in items:
-        groups[item["category"]].append(item)
+        key = item.get("thread_id") or item.get("url") or item.get("title")
+        existing = selected.get(key)
+        rank = (item.get("evidence_score", 0), len(item.get("workarounds", [])), item.get("engagement", 0))
+        old_rank = (
+            existing.get("evidence_score", 0),
+            len(existing.get("workarounds", [])),
+            existing.get("engagement", 0),
+        ) if existing else None
+        if existing is None or rank > old_rank:
+            selected[key] = item
+    return list(selected.values())
+
+
+def recurring_terms(items: list[dict], limit: int = 4) -> list[str]:
+    """Show repeated title phrases as navigation hints, not machine-generated problem claims."""
+    counts: Counter[str] = Counter()
+    for item in items:
+        words = [w for w in re.findall(r"[a-z][a-z0-9+#.-]{2,}", item.get("title", "").lower()) if w not in STOPWORDS]
+        counts.update(set(words))
+    return [term for term, count in counts.most_common(limit) if count >= 2]
+
+
+def priority_index(items: list[dict]) -> int:
+    """Transparent 0-100 research-priority index; it is not a market-demand score."""
+    if not items:
+        return 0
+    thread_component = min(35, round(7 * math.log2(len(items) + 1)))
+    quality_component = round(3 * (sum(x["evidence_score"] for x in items) / len(items)))
+    workaround_component = round(15 * sum(bool(x["workarounds"]) for x in items) / len(items))
+    buying_component = round(12 * sum(x["payment_signal"] for x in items) / len(items))
+    urgency_component = round(8 * sum(x["urgency_signal"] for x in items) / len(items))
+    return min(100, thread_component + quality_component + workaround_component + buying_component + urgency_component)
+
+
+def make_clusters(items: list[dict]) -> list[dict]:
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for item in items:
+        if item.get("actionable"):
+            groups[item["category"]].append(item)
+
     results = []
     for category, group in groups.items():
-        group.sort(key=lambda x: (x["evidence_score"], x.get("engagement", 0)), reverse=True)
-        pain_items = [x for x in group if x["pain_signals"]]
-        sources = sorted({x["source"] for x in pain_items})
-        score = min(100, len(pain_items) * 8 + len(sources) * 12 +
-                    sum(x["evidence_score"] for x in pain_items[:5]) * 2)
+        group.sort(key=lambda x: (x["evidence_score"], bool(x["workarounds"]), x.get("engagement", 0)), reverse=True)
+        authors = {x.get("source", "") + ":" + x.get("author_id", "") for x in group if x.get("author_id")}
+        sources = sorted({x.get("source", "") for x in group if x.get("source")})
+        # No category is labelled high-confidence: two public platforms are not customer validation.
+        confidence = "Low"
+        if len(group) >= 8 and len(authors) >= 6 and len(sources) >= 2:
+            confidence = "Moderate coverage"
         results.append({
             "category": category,
             "items": group,
-            "pain_items": pain_items,
+            "thread_count": len({x.get("thread_id") for x in group}),
+            "author_count": len(authors),
+            "sources": sources,
             "source_count": len(sources),
-            "score": score,
-            "confidence": "Low" if len(pain_items) < 4 or len(sources) < 2 else "Moderate",
+            "score": priority_index(group),
+            "confidence": confidence,
+            "common_terms": recurring_terms(group),
+            "workaround_count": sum(bool(x["workarounds"]) for x in group),
+            "buying_count": sum(bool(x["payment_signal"]) for x in group),
         })
-    results.sort(key=lambda x: (x["score"], len(x["pain_items"])), reverse=True)
+    results.sort(key=lambda x: (x["score"], x["thread_count"]), reverse=True)
     return results
 
-def esc(value):
+
+def esc(value) -> str:
     return html.escape(str(value or ""), quote=True)
+
+
+def fmt_date(value) -> str:
+    parsed = to_utc(value)
+    return parsed.strftime("%Y-%m-%d") if parsed else "Date unavailable"
+
+
+def markdown_report(items, clusters, metrics, errors, generated, cutoff, raw_count, excluded_count):
+    lines = [
+        "# NichePilot — Problem Evidence Report",
+        f"Generated: {generated.strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Collection window: {cutoff.strftime('%Y-%m-%d')} through {generated.strftime('%Y-%m-%d')} UTC ({DAYS_BACK} days)",
+        f"Recent unique discussion threads collected: {raw_count}",
+        f"Candidate problem threads after filtering: {len(items)}",
+        f"Filtered out as weak / generic mentions: {excluded_count}",
+        "",
+        "> This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.",
+        "",
+        "## Research priority ranking",
+        "",
+        "| Area | Priority index | Candidate threads | Source accounts | Source platforms | Evidence coverage |",
+        "|---|---:|---:|---:|---:|---|",
+    ]
+    for cluster in clusters:
+        lines.append(
+            f"| {cluster['category']} | {cluster['score']}/100 | {cluster['thread_count']} | "
+            f"{cluster['author_count']} | {cluster['source_count']} | {cluster['confidence']} |"
+        )
+    if not clusters:
+        lines.append("| No candidate areas this run | 0 | 0 | 0 | 0 | Low |")
+
+    lines += ["", "## Candidate problems to inspect", ""]
+    for cluster in clusters:
+        lines += [f"### {cluster['category']} — {cluster['confidence']} evidence coverage", ""]
+        if cluster["common_terms"]:
+            lines.append("- Repeated title terms: " + ", ".join(cluster["common_terms"]))
+        lines.append(f"- Distinct discussion threads: {cluster['thread_count']}; named workarounds: {cluster['workaround_count']}; explicit buying signals: {cluster['buying_count']}")
+        lines.append("")
+        for item in cluster["items"][:8]:
+            lines.append(f"- **[{item['title'] or 'Untitled discussion'}]({item['url']})** — {item['source_label']}; {fmt_date(item.get('created'))}; evidence {item['evidence_score']}/10")
+            lines.append(f"  - Possible user context: {item['possible_user']}")
+            lines.append(f"  - Problem signals: {', '.join(item['pain_signals']) or 'not clear'}")
+            lines.append(f"  - Workaround: {', '.join(item['workarounds']) or 'not identified'}")
+            lines.append(f"  - Buying evidence: {item['payment_evidence']}")
+            excerpt = item["text"][:320].replace("\n", " ")
+            lines.append(f"  - Excerpt: {excerpt}")
+        lines.append("")
+
+    buying_items = [x for x in items if x["payment_signal"]]
+    lines += ["## Explicit buying-language evidence", ""]
+    if buying_items:
+        lines.append("These discussions contain direct buying-language patterns. They are still not verified purchase commitments.")
+        for item in buying_items[:12]:
+            lines.append(f"- [{item['title']}]({item['url']}) — {item['source_label']}; {fmt_date(item.get('created'))}")
+    else:
+        lines.append("No direct buying-language patterns were detected in the selected candidate threads. Mentions of pricing, expense, subscriptions, or budgets without clear intent to purchase are not counted as willingness-to-pay evidence.")
+
+    lines += ["", "## Collection status", ""]
+    for source, data in metrics.items():
+        quota = f"; API quota remaining: {data['quota_remaining']}" if data.get("quota_remaining") is not None else ""
+        lines.append(f"- {source}: {data['items']} recent records across {data['threads']} threads; {data['queries']} successful queries{quota}")
+    if errors:
+        lines += ["", "### Fetch warnings", ""]
+        lines.extend(f"- {error}" for error in errors[:20])
+    else:
+        lines += ["", "No source-fetch errors were recorded."]
+
+    lines += [
+        "", "## Human validation checklist", "",
+        "1. Open several different discussion threads; do not count multiple replies in one HN story as separate customers.",
+        "2. Write down the exact user, task, frequency, and consequence in your own words.",
+        "3. Identify the current workaround and its real time or money cost.",
+        "4. Search for existing products and alternatives; record their pricing and the specific unmet need rather than assuming a gap.",
+        "5. Ask target users whether they already spend money or time solving this problem. Do not lead them toward a yes.",
+        "6. Treat a statement such as 'would pay' as a research signal, not a sale. Validate with real users before building.",
+        "", "## Method and limitations", "",
+        "- Sources: Hacker News public Algolia API and Stack Exchange public API (Stack Overflow site).",
+        "- Both sources are restricted to the last 30 days; Stack Overflow dates are checked against the cutoff locally as well as sent to the API.",
+        "- Hacker News comments are deduplicated by story thread for candidate counts, so many replies to one story do not inflate the number of independent discussions.",
+        "- Candidate selection requires a problem/request frame plus a concrete pain or workaround signal; generic negative or commercial language alone is not enough.",
+        "- Source accounts are counted for coverage but are not displayed. Different handles do not establish independent customers or buyers.",
+        "- Explicit buying evidence is intentionally strict. Generic words such as 'pricing', 'expensive', or 'subscription' are not treated as intent to purchase.",
+        "- Priority formula: logarithmic thread-volume component (max 35) + mean evidence quality (max 30) + workaround share (max 15) + explicit buying-language share (max 12) + urgency share (max 8).",
+        "- No LLM, paid API, market-size provider, or automated competitor crawler is used.",
+        "- API search results are not representative of the global market and skew toward technical discussions.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def html_page(items, clusters, metrics, errors, generated, cutoff, raw_count, excluded_count):
+    rows = []
+    for cluster in clusters:
+        rows.append(
+            "<tr><td>" + esc(cluster["category"]) + "</td><td><strong>" + str(cluster["score"]) +
+            "/100</strong></td><td>" + str(cluster["thread_count"]) + "</td><td>" +
+            str(cluster["author_count"]) + "</td><td>" + str(cluster["source_count"]) +
+            "</td><td>" + esc(cluster["confidence"]) + "</td></tr>"
+        )
+    if not rows:
+        rows.append('<tr><td colspan="6">No candidate problem areas passed the stricter filters in this run.</td></tr>')
+
+    cards = []
+    for cluster in clusters:
+        for item in cluster["items"][:6]:
+            tags = "".join('<span class="tag">' + esc(tag) + "</span>" for tag in item["pain_signals"])
+            workaround = ", ".join(item["workarounds"]) if item["workarounds"] else "Not identified"
+            buying = "Direct buying language detected" if item["payment_signal"] else "No direct buying language"
+            excerpt = item["text"][:360]
+            cards.append(
+                '<article class="item"><div class="meta">' + esc(item["source_label"]) + " · " +
+                esc(cluster["category"]) + " · " + fmt_date(item.get("created")) +
+                ' · evidence ' + str(item["evidence_score"]) + '/10</div><h3><a href="' + esc(item["url"]) +
+                '" target="_blank" rel="noopener noreferrer">' + esc(item["title"] or "Discussion") +
+                '</a></h3><p class="context"><b>Possible user:</b> ' + esc(item["possible_user"]) +
+                '</p><p>' + esc(excerpt) + '</p><div class="tags">' + tags +
+                '</div><p class="detail"><b>Workaround:</b> ' + esc(workaround) +
+                '</p><p class="detail"><b>Commercial signal:</b> ' + esc(buying) + '</p></article>'
+            )
+    if not cards:
+        cards_html = '<p class="muted">No candidate problem descriptions passed this run\'s filters. Check source status and fetch warnings below.</p>'
+    else:
+        cards_html = "\n".join(cards[:24])
+
+    source_lines = []
+    for source, data in metrics.items():
+        source_lines.append("<li><b>" + esc(source) + ":</b> " + str(data["items"]) + " recent records / " + str(data["threads"]) + " threads across " + str(data["queries"]) + " successful queries</li>")
+    warnings = "".join("<li>" + esc(error) + "</li>" for error in errors[:15])
+    warning_panel = '<section class="panel warning"><h2>Source warnings</h2><ul>' + warnings + '</ul></section>' if errors else ""
+    buying_count = sum(x["payment_signal"] for x in items)
+    buying_note = (
+        f"{buying_count} candidate discussion(s) contain direct buying-language patterns. This is not proof of a purchase."
+        if buying_count else
+        "No direct buying-language pattern was found. Generic mentions of pricing or expense are deliberately not counted."
+    )
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NichePilot screens recent public discussions for concrete user problems, workarounds, and explicit buying language.">
+<meta name="robots" content="index,follow"><title>NichePilot — Problem Evidence</title>
+<style>
+:root{{--ink:#172033;--muted:#657187;--line:#e4e9f0;--blue:#315ee8;--bg:#f6f8fc;--green:#147d52}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}}
+main{{max-width:1120px;margin:42px auto;padding:0 22px}}header{{margin-bottom:24px}}h1{{font-size:clamp(32px,5vw,46px);letter-spacing:-1.4px;margin:0}}.sub{{color:var(--muted);margin-top:6px}}
+.panel{{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:18px 0;box-shadow:0 5px 22px #1c2c4a08}}h2{{font-size:21px;margin:0 0 12px}}.notice{{background:#fff7df;border-color:#f0dfad}}.muted,.meta{{color:var(--muted);font-size:13px}}
+.stats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:18px 0}}.stat{{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}}.stat b{{display:block;font-size:25px;letter-spacing:-.5px}}.stat span{{color:var(--muted);font-size:13px}}
+table{{width:100%;border-collapse:collapse;text-align:left}}th,td{{padding:11px 9px;border-bottom:1px solid var(--line)}}th{{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}}.item{{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}}.item h3{{font-size:17px;line-height:1.35;margin:8px 0}}a{{color:var(--blue);text-decoration:none}}a:hover{{text-decoration:underline}}.context{{font-size:13px;color:#47536a}}.detail{{font-size:13px;margin:7px 0}}.tags{{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}}.tag{{font-size:11px;background:#eef2ff;color:#314a9a;border-radius:999px;padding:3px 8px}}.btn{{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--blue);color:#fff;font-weight:600;margin-right:8px}}.btn.secondary{{background:#fff;color:var(--blue);border:1px solid var(--line)}}footer{{color:var(--muted);font-size:13px;margin:26px 0}}.warning{{background:#fff7e8;border-color:#f0d9a8}}
+@media(max-width:600px){{main{{margin:24px auto;padding:0 14px}}.panel{{padding:15px}}table{{font-size:13px}}th,td{{padding:8px 5px}}}}
+</style></head><body><main>
+<header><h1>NichePilot</h1><div class="sub">Problem evidence from recent public discussions · updated {esc(generated.strftime('%Y-%m-%d %H:%M UTC'))}</div></header>
+<section class="panel notice"><b>Research signals, not market proof.</b> NichePilot filters public discussion for concrete problem descriptions and workarounds. It does not prove demand, willingness to pay, market size, or income.</section>
+<div class="stats"><div class="stat"><b>{raw_count}</b><span>Recent discussion threads collected</span></div><div class="stat"><b>{len(items)}</b><span>Candidate problem threads</span></div><div class="stat"><b>{excluded_count}</b><span>Generic / weak mentions filtered</span></div><div class="stat"><b>{buying_count}</b><span>Direct buying-language signals</span></div></div>
+<section class="panel"><h2>Research priority ranking</h2><div style="overflow-x:auto"><table><thead><tr><th>Area</th><th>Priority</th><th>Threads</th><th>Authors</th><th>Sources</th><th>Coverage</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="muted">Priority index formula and limitations are documented in the full report. It is not a demand score.</p></section>
+<section><h2>Candidate problems to inspect</h2><div class="grid">{cards_html}</div></section>
+<section class="panel"><h2>Commercial evidence</h2><p>{esc(buying_note)}</p><p class="muted">Only direct statements such as “would pay” count. “Pricing” or “expensive” alone does not.</p></section>
+<section class="panel"><h2>Collection status</h2><ul>{''.join(source_lines)}</ul><p class="muted">Collection window: {esc(cutoff.strftime('%Y-%m-%d'))} to {esc(generated.strftime('%Y-%m-%d'))} UTC. Stack Overflow dates are checked locally after the API response.</p></section>
+{warning_panel}
+<div class="actions"><a class="btn" href="research.md">Read full research report</a><a class="btn secondary" href="https://github.com/jairesh-frank/nichepilot">Source code</a></div>
+<footer>Free prototype · No paid APIs · No API keys · Built from public APIs · Validate every opportunity with real users before building</footer>
+</main></body></html>"""
+
 
 def build():
     DOCS.mkdir(exist_ok=True)
-    errors = []
-    collected = get_hn_items(errors) + get_stackexchange_items(errors)
-    items = [analyse_item(x) for x in collected]
-    # Keep actionable records first; still preserve weak examples in the report.
-    items.sort(key=lambda x: (x["evidence_score"], x.get("engagement", 0)), reverse=True)
-    clusters = make_clusters(items)
-    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = utc_now()
+    cutoff = now - timedelta(days=DAYS_BACK)
+    errors: list[str] = []
+    metrics: dict = {}
 
-    lines = [
-        "# NichePilot — Problem Discovery Report",
-        f"Generated: {generated}",
-        f"Collection window: last {DAYS_BACK} days",
-        f"Unique discussion items collected: {len(items)}",
-        "",
-        "> Important: this is a free, rule-based research prototype. It detects language patterns in public discussions; it does not prove customer demand, market size, willingness to pay, or likely income. Scores are prioritization hints, not predictions.",
-        "",
-        "## Opportunity areas",
-        "",
-        "| Area | Signal score | Problem-bearing items | Independent sources | Confidence |",
-        "|---|---:|---:|---:|---|",
-    ]
-    for c in clusters:
-        lines.append(f"| {c['category']} | {c['score']} | {len(c['pain_items'])} | {c['source_count']} | {c['confidence']} |")
-    lines += ["", "## Evidence to inspect", ""]
-    for c in clusters:
-        if not c["pain_items"]:
-            continue
-        lines += [f"### {c['category']} — {c['confidence']} confidence", ""]
-        for item in c["pain_items"][:8]:
-            flags = ", ".join(item["pain_signals"]) or "no explicit pain phrase"
-            extra = []
-            if item["workaround"]: extra.append("workaround mentioned")
-            if item["payment_signal"]: extra.append("payment/pricing language")
-            if item["urgency_signal"]: extra.append("urgency language")
-            suffix = "; ".join(extra)
-            lines.append(f"- **[{item['title'] or 'Untitled discussion'}]({item['url']})** — {item['source']}; evidence score {item['evidence_score']}/10; {flags}" + (f"; {suffix}" if suffix else ""))
-            excerpt = item["text"][:380].replace("\n", " ")
-            lines.append(f"  - Excerpt: {excerpt}")
-        lines.append("")
-    lines += ["## Collection status", ""]
-    lines.append(f"- Hacker News: {'collected items' if any(x['source'].startswith('Hacker') for x in items) else 'no items returned'}")
-    lines.append(f"- Stack Overflow: {'collected items' if any(x['source'] == 'Stack Overflow' for x in items) else 'no items returned'}")
-    if errors:
-        lines += ["", "### Fetch warnings", ""]
-        lines.extend(f"- {e}" for e in errors[:20])
-    lines += [
-        "",
-        "## Human validation checklist",
-        "",
-        "1. Open at least five linked discussions in the strongest area.",
-        "2. Record the exact job/problem, who experiences it, and how often.",
-        "3. Identify current workaround and what it costs in time or money.",
-        "4. Search for existing products and note why they fail these users.",
-        "5. Ask real target users whether they would try a small solution; do not assume.",
-        "6. Build only after several independent people confirm the same problem.",
-        "",
-        "## Method and limitations",
-        "",
-        "- Sources: Hacker News public Algolia API and Stack Exchange public API (Stack Overflow site).",
-        "- Query phrases seek problem descriptions; API results are not a representative sample.",
-        "- A single person can write multiple posts; source diversity is not the same as independent customer validation.",
-        "- Evidence scores count explicit phrase patterns, workaround language, pricing language, and urgency language.",
-        "- The system does not currently use an LLM, keyword-volume provider, paid database, or competitor crawler.",
-        "- API availability and quotas can change. Check the warnings above.",
-    ]
-    report = "\n".join(lines) + "\n"
+    raw_items = collect_hacker_news(errors, metrics, cutoff, now)
+    raw_items.extend(collect_stackexchange(errors, metrics, cutoff, now))
+    # API IDs deduplicate overlapping query results before thread-level selection.
+    deduped_raw = {x.get("url", str(i)): x for i, x in enumerate(raw_items)}
+    analysed = [analyse_item(item) for item in deduped_raw.values()]
+    recent_threads = deduplicate_threads(analysed)
+    candidates = [x for x in recent_threads if x["actionable"]]
+    excluded_count = len(recent_threads) - len(candidates)
+    clusters = make_clusters(candidates)
+    generated = utc_now()
+
+    report = markdown_report(
+        candidates, clusters, metrics, errors, generated, cutoff,
+        raw_count=len(recent_threads), excluded_count=excluded_count,
+    )
+    page = html_page(
+        candidates, clusters, metrics, errors, generated, cutoff,
+        raw_count=len(recent_threads), excluded_count=excluded_count,
+    )
     (DOCS / "research.md").write_text(report, encoding="utf-8")
-
-    # Publish a readable, responsive summary page.
-    rows = []
-    for c in clusters:
-        rows.append(
-            "<tr><td>" + esc(c["category"]) + "</td><td>" + str(c["score"]) +
-            "</td><td>" + str(len(c["pain_items"])) + "</td><td>" +
-            str(c["source_count"]) + "</td><td>" + esc(c["confidence"]) + "</td></tr>"
-        )
-    cards = []
-    for c in clusters:
-        for item in c["pain_items"][:4]:
-            cards.append(
-                '<article class="item"><div class="meta">' + esc(item["source"]) +
-                " · " + esc(c["category"]) + " · evidence " + str(item["evidence_score"]) +
-                "/10</div><h3><a href=\"" + esc(item["url"]) + "\" target=\"_blank\" rel=\"noopener\">" +
-                esc(item["title"] or "Discussion") + "</a></h3><p>" + esc(item["text"][:430]) +
-                "</p><div class=\"tags\">" + esc(", ".join(item["pain_signals"])) +
-                (" · workaround" if item["workaround"] else "") +
-                (" · pricing language" if item["payment_signal"] else "") +
-                "</div></article>"
-            )
-    if not cards:
-        cards_html = '<p class="muted">No explicit problem statements were detected in this run. Check the full report and fetch warnings.</p>'
-    else:
-        cards_html = "\n".join(cards[:24])
-    warning_html = ""
-    if errors:
-        warning_html = '<div class="warning"><b>Some sources could not be reached.</b> See the full report for details.</div>'
-    page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NichePilot — Problem Discovery</title>
-<style>
-:root{{color-scheme:light;--ink:#172033;--muted:#657187;--line:#e4e9f0;--blue:#315ee8;--bg:#f6f8fc}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}}
-main{{max-width:1040px;margin:48px auto;padding:0 22px}}header{{margin-bottom:26px}}h1{{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px;margin:0}}.sub{{color:var(--muted);margin-top:8px}}
-.notice,.warning{{padding:16px 18px;border-radius:14px;background:#fff4d8;border:1px solid #f1dfac;margin:20px 0}}
-.panel{{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 5px 22px #1c2c4a08}}
-h2{{margin:0 0 14px;font-size:23px}}table{{width:100%;border-collapse:collapse;text-align:left}}th,td{{padding:12px;border-bottom:1px solid var(--line)}}th{{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}}.item{{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}}.item h3{{font-size:17px;line-height:1.35;margin:8px 0}}a{{color:var(--blue);text-decoration:none}}a:hover{{text-decoration:underline}}.meta,.tags,.muted{{color:var(--muted);font-size:13px}}.tags{{margin-top:12px}}.actions{{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}}.btn{{display:inline-block;padding:10px 15px;border-radius:10px;background:var(--blue);color:white;font-weight:600}}.btn.secondary{{background:white;color:var(--blue);border:1px solid var(--line)}}footer{{color:var(--muted);font-size:13px;margin:28px 0}}
-</style></head><body><main>
-<header><h1>NichePilot</h1><div class="sub">Problem discovery from public technical and founder discussions · {esc(generated)}</div></header>
-<div class="notice"><b>Read this before acting:</b> these are automated research signals, not proof of demand, market size, or income. Validate with real people before building.</div>
-{warning_html}
-<section class="panel"><h2>Opportunity areas</h2>
-<table><thead><tr><th>Area</th><th>Signal score</th><th>Problem items</th><th>Sources</th><th>Confidence</th></tr></thead><tbody>{''.join(rows) if rows else '<tr><td colspan="5">No data collected in this run.</td></tr>'}</tbody></table>
-<p class="muted">Scores are transparent heuristics. Confidence is low unless multiple problem-bearing posts and source types are present.</p></section>
-<section><h2>Problem evidence</h2><div class="grid">{cards_html}</div></section>
-<div class="actions"><a class="btn" href="research.md">Read full research report</a><a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">Source platform</a></div>
-<footer>Free prototype · No API keys · No paid data · Updated weekly by GitHub Actions when the workflow runs successfully.</footer>
-</main></body></html>"""
     (DOCS / "index.html").write_text(page, encoding="utf-8")
-    print(f"Collected {len(items)} unique discussion items; wrote docs/research.md and docs/index.html")
+    print(f"NichePilot refreshed: {len(recent_threads)} recent threads, {len(candidates)} candidates, {len(clusters)} areas")
     if errors:
-        print(f"Warnings: {len(errors)} source/query requests failed. See report.")
+        print(f"Source warnings: {len(errors)} (see docs/research.md)")
+
 
 if __name__ == "__main__":
     build()

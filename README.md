@@ -1,54 +1,43 @@
-# NichePilot v2
+# NichePilot v3
 
-A free, scheduled problem-discovery prototype. It searches public Hacker News comments and Stack Overflow questions for explicit descriptions of friction, workarounds, urgency, and pricing language.
+NichePilot is a free, scheduled research aid that screens recent public discussions for concrete problem descriptions, named workarounds, and explicit buying-language signals.
 
 ## What it does
 
-- Uses free public APIs; no API keys or Python packages required.
-- Searches a rolling 30-day window.
-- Deduplicates discussion items.
-- Scores explicit pain/workaround/pricing/urgency language with a visible heuristic.
-- Groups evidence into broad problem areas.
-- Generates `docs/index.html` and `docs/research.md`.
-- GitHub Actions refreshes the site every Monday at 02:30 UTC (08:00 India time) and can be run manually.
+- Uses the public Hacker News Algolia API and Stack Exchange API (Stack Overflow site).
+- Restricts both sources to a rolling 30-day window; Stack Overflow dates are checked locally as well as in the API request.
+- Deduplicates Hacker News comments by story thread so multiple replies do not count as multiple independent customer discussions.
+- Filters generic negative or commercial mentions unless a post also contains a concrete problem/request frame.
+- Separates generic pricing language from direct buying-language patterns such as “would pay”.
+- Estimates the possible user context, problem category, workaround type, and evidence strength for human review.
+- Generates `docs/research.md` and `docs/index.html`.
+- Runs weekly on Monday at 02:30 UTC (08:00 India time) and can be triggered manually.
+- Uses only Python's standard library. No API keys, paid APIs, or third-party Python packages are required.
 
 ## Important limitations
 
-This is **not an AI model**, not a representative market survey, and not proof of customer demand or willingness to pay. It does not estimate search volume, market size, or revenue. A score is only a way to prioritize which links to inspect. The sources are currently technical/founder-oriented, so the results may overrepresent software problems.
+NichePilot is not an AI model, market survey, customer interview, competitor crawler, or proof of demand. Its priority index is a transparent way to rank which public discussions deserve inspection; it is not a prediction of demand or revenue. Public technical discussions overrepresent software and developer topics. Platform accounts are not verified independent people, and a statement such as “would pay” is not a purchase commitment.
 
 ## Run locally
 
-Requires Python 3.10+:
+Requires Python 3.10 or newer:
 
 ```bash
+python -m unittest discover -s tests -v
 python researcher.py
 ```
 
-Then open `docs/index.html` in a browser.
+Then open `docs/index.html` in a browser. No packages need to be installed.
 
-## Update the existing GitHub repository
+## Automation and deployment
 
-1. Download and extract the v2 ZIP.
-2. Open GitHub Desktop and select the existing `nichepilot` repository.
-3. In GitHub Desktop choose **Repository → Show in Explorer**.
-4. Copy the new `researcher.py`, `.github` folder, and `README.md` into that repository folder, replacing existing files when Windows asks.
-5. Do not delete the repository's `.git` folder.
-6. Back in GitHub Desktop, review the changed files.
-7. Enter summary `Upgrade NichePilot research engine` and click **Commit to main**.
-8. Click **Push origin**.
-9. On GitHub, open the repository → **Actions** → **NichePilot weekly research** → **Run workflow** → **Run workflow**.
-10. Wait for the run to finish with a green check. Cloudflare Pages should automatically redeploy after the workflow commits the updated `docs` files.
+GitHub Actions runs the research workflow weekly and can also be started from the Actions tab. The workflow writes only:
 
-## Deployment
+- `docs/research.md`
+- `docs/index.html`
 
-Cloudflare Pages should remain connected to the same GitHub repository and production branch `main`, with:
-- Framework preset: None
-- Build command: blank
-- Build output directory: `docs`
-- Root directory: `/`
-
-No Cloudflare API token or environment variables are needed for this static site.
+Cloudflare Pages should remain connected to the existing repository and production branch `main`, with the output directory set to `docs` and no build command.
 
 ## Responsible use
 
-Only use public pages within their published access rules. Do not bypass rate limits, logins, or access controls. Do not mass-message people from the research results. Validate problems respectfully with real users before building.
+Only use public APIs within their published limits and access rules. Do not bypass logins, rate limits, or access controls. Do not mass-message people found in discussions. Validate possible problems respectfully with real users before building anything.

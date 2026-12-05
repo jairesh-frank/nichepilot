@@ -1,0 +1,102 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+
+import researcher
+
+
+class ResearcherTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc)
+        self.cutoff = self.now - timedelta(days=30)
+
+    def base_item(self, source="Hacker News", title="Monthly invoicing workflow", text=None, thread_id="thread-1"):
+        return {
+            "source": source,
+            "source_label": "Hacker News comment" if source == "Hacker News" else "Stack Overflow question",
+            "title": title,
+            "text": text or "Our small business spends hours manually compiling invoices in several spreadsheets. I wish there were a better way.",
+            "url": "https://example.com/item",
+            "created": int(self.now.timestamp()),
+            "engagement": 1,
+            "thread_id": thread_id,
+            "author_id": "author-1",
+            "tags": [],
+        }
+
+    def test_stackexchange_old_items_are_outside_window(self):
+        old = self.now - timedelta(days=31)
+        recent = self.now - timedelta(days=2)
+        self.assertFalse(researcher.is_recent(int(old.timestamp()), self.cutoff, self.now))
+        self.assertTrue(researcher.is_recent(int(recent.timestamp()), self.cutoff, self.now))
+
+    def test_missing_or_invalid_date_is_not_recent(self):
+        self.assertFalse(researcher.is_recent(None, self.cutoff, self.now))
+        self.assertFalse(researcher.is_recent("not-a-date", self.cutoff, self.now))
+
+    def test_generic_ai_news_is_not_a_problem_candidate(self):
+        item = self.base_item(
+            title="AI is inevitable",
+            text="There is no way to stop progress. Pricing is confusing and customers should adapt to new technology.",
+        )
+        result = researcher.analyse_item(item)
+        self.assertFalse(result["actionable"])
+        self.assertFalse(result["payment_signal"])
+
+    def test_generic_pricing_does_not_count_as_buying_intent(self):
+        item = self.base_item(text="I find the pricing expensive, but this is only a general discussion.")
+        result = researcher.analyse_item(item)
+        self.assertFalse(result["payment_signal"])
+
+    def test_explicit_would_pay_is_a_commercial_signal(self):
+        item = self.base_item(text="We manually compile invoices in Excel. This takes hours every week. I would pay for a reliable tool to automate it.")
+        result = researcher.analyse_item(item)
+        self.assertTrue(result["actionable"])
+        self.assertTrue(result["payment_signal"])
+        self.assertIn("spreadsheet", result["workarounds"])
+
+    def test_problem_candidate_records_user_task_and_workaround(self):
+        result = researcher.analyse_item(self.base_item())
+        self.assertTrue(result["actionable"])
+        self.assertEqual(result["category"], "Small-business operations")
+        self.assertEqual(result["possible_user"], "small-business operator")
+        self.assertGreaterEqual(result["evidence_score"], 5)
+
+    def test_hn_replies_in_same_story_count_as_one_thread(self):
+        first = researcher.analyse_item(self.base_item(thread_id="same-story", text="Our shop manually compiles invoices in Excel. It is tedious and takes hours."))
+        second = researcher.analyse_item(self.base_item(thread_id="same-story", text="I have to copy-paste all the sales data into a spreadsheet every week. It is frustrating."))
+        result = researcher.deduplicate_threads([first, second])
+        self.assertEqual(len(result), 1)
+
+    def test_priority_index_does_not_saturate_for_small_sample(self):
+        items = [researcher.analyse_item(self.base_item(thread_id=f"thread-{n}")) for n in range(3)]
+        score = researcher.priority_index(items)
+        self.assertGreater(score, 0)
+        self.assertLess(score, 100)
+
+    def test_confidence_never_claims_high_market_confidence(self):
+        items = [researcher.analyse_item(self.base_item(thread_id=f"thread-{n}", text=f"Our small shop manually makes invoices in Excel and it is tedious every week. I need a better process. {n}")) for n in range(10)]
+        clusters = researcher.make_clusters(items)
+        self.assertTrue(clusters)
+        self.assertNotEqual(clusters[0]["confidence"], "High")
+
+    def test_report_and_dashboard_render_with_candidate_evidence(self):
+        item = researcher.analyse_item(self.base_item())
+        clusters = researcher.make_clusters([item])
+        metrics = {"Hacker News": {"queries": 8, "items": 1, "threads": 1}}
+        report = researcher.markdown_report(
+            [item], clusters, metrics, [], self.now, self.cutoff,
+            raw_count=1, excluded_count=0,
+        )
+        page = researcher.html_page(
+            [item], clusters, metrics, [], self.now, self.cutoff,
+            raw_count=1, excluded_count=0,
+        )
+        self.assertIn("Explicit buying-language evidence", report)
+        self.assertIn("does not prove demand", report)
+        self.assertIn("Research priority ranking", page)
+        self.assertIn("No direct buying language", page)
+        self.assertIn("research.md", page)
+
+
+if __name__ == "__main__":
+    unittest.main()
