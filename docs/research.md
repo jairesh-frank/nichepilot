@@ -1,5 +1,5 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 19:38 UTC
+Generated: 2026-12-05 19:48 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
 Recent unique discussion threads collected: 113
 Candidate problem threads after filtering: 39
@@ -23,7 +23,6 @@ Filtered out as weak / generic mentions: 74
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
 | Scheduling and appointment coordination | Personal productivity | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
@@ -35,10 +34,11 @@ Filtered out as weak / generic mentions: 74
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
@@ -208,19 +208,6 @@ Filtered out as weak / generic mentions: 74
   - Buying evidence: none detected
   - Excerpt: In my project we have a search endpoint. The search uses query params that we deserialize into an object, so it looks something like: @GetMapping("/search") public ResponseEntity<MySearchResults> doSearch(SearchCriteria criteria) { ... } I now have a case where I will get those same query params as a Map<String, String
 
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)](https://news.ycombinator.com/item?id=50776576)** — Hacker News comment; 2026-12-05; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: You have reduced my comment to such a ridiculous one-liner, that this is my last reply to you in this discussion.
-  - Problem signals: not clear
-  - Workaround: custom script
-  - Buying evidence: none detected
-  - Excerpt: You have reduced my comment to such a ridiculous one-liner, that this is my last reply to you in this discussion. > The tl;dr of that argument is basically that cloud AI compute consumers are an exploited class needing protection. Not at all. The same way "civilian" and professional car drivers are not exploited class 
-
 ### Scheduling and appointment coordination — Personal productivity — Low evidence coverage
 
 - Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
@@ -368,6 +355,32 @@ Filtered out as weak / generic mentions: 74
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
+- **[Disk Utility needs loving care and attention](https://news.ycombinator.com/item?id=50690047)** — Hacker News comment; 2026-11-29; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: Here's my short list ("shirt lust" before manual correction) for further bugs: If you open/preview a file from Files, when you close it, Preview now always insists on asking stupid question in a second dialogue WTF?
+  - Problem signals: repetitive work, reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: Wasn't iOS 27 supposed to be the big fix release? Not only doesn't it fix shit, it introduce new bugs you run into pretty soon. The worst is probably text input that had been broken for a long time, especially if you need to communicate in English without it being your primary language. It now has a faulty state model 
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Intellectual Debt After Generative AI](https://news.ycombinator.com/item?id=50775419)** — Hacker News comment; 2026-12-05; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: You can use them to more or less amplify existing skills or knowledge. A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had. I asked the LLM to make a utility to pull the available generic message ids in the databas
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
 - **[Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://news.ycombinator.com/item?id=50776355)** — Hacker News comment; 2026-12-05; evidence 3/10
   - Possible user context: Not clear from the discussion
   - Source problem statement: I'll try a really simplified 'mechanical' analogy for this which I think is a way for people to think about it.
@@ -414,19 +427,6 @@ Filtered out as weak / generic mentions: 74
   - Workaround: not identified
   - Buying evidence: none detected
   - Excerpt: I've been thinking about this a lot lately - our entire concept of "best practices" was optimized for a different era. Dare I say over-optimized for developer experience at the expense of operational excellence. But that doesn't mean we throw it all away. LLMs still need robust tools that perform reliably. They just do
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Intellectual Debt After Generative AI](https://news.ycombinator.com/item?id=50775419)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had.
-  - Problem signals: repetitive work
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: You can use them to more or less amplify existing skills or knowledge. A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had. I asked the LLM to make a utility to pull the available generic message ids in the databas
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -564,7 +564,7 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 242 recent records across 99 threads; 8 successful queries
+- Hacker News: 245 recent records across 99 threads; 8 successful queries
 - Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 298
 
 No source-fetch errors were recorded.
