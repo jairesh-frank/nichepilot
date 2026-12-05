@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 18:57 UTC
+Generated: 2026-12-05 19:03 UTC
 Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
-Recent unique discussion threads collected: 119
+Recent unique discussion threads collected: 118
 Candidate problem threads after filtering: 39
-Filtered out as weak / generic mentions: 80
+Filtered out as weak / generic mentions: 79
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -21,7 +21,7 @@ Filtered out as weak / generic mentions: 80
 
 ### Developer workflows — Moderate coverage evidence coverage
 
-- Repeated title terms: ask, show, release, code
+- Repeated title terms: ask, show, release, requests
 - Distinct discussion threads: 22; named workarounds: 12; explicit buying signals: 0
 
 - **[Show HN: I made a tiny live replica of SFO](https://news.ycombinator.com/item?id=50683294)** — Hacker News comment; 2026-11-28; evidence 6/10
@@ -172,8 +172,8 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 240 recent records across 105 threads; 8 successful queries
-- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
+- Hacker News: 238 recent records across 104 threads; 8 successful queries
+- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 298
 
 No source-fetch errors were recorded.
 
