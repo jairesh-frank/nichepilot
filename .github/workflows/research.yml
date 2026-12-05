@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - nichepilot-v3.3
+      - first-revenue-pilot
     paths-ignore:
       - "docs/**"
   workflow_dispatch:
