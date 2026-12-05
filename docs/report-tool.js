@@ -123,7 +123,7 @@
       recordCount, rowsWithIssues, issueCount: issues.length,
       duplicateIds: Array.from(duplicateIds).sort(), totalAmount, validAmountCount,
       statusTotals, issues, cleanedCsv: toCsv(cleanedRows),
-      currencyNote: "Amounts are summed exactly as supplied; duplicates are flagged, not removed. This is not an accounting or tax report."
+      currencyNote: "Amounts are summed as supplied and displayed in INR. Use one-currency INR data only. Duplicates are flagged, not removed. This is not accounting or tax software."
     };
   }
 
@@ -224,12 +224,12 @@
       link.click(); URL.revokeObjectURL(url);
     });
     copyButton.addEventListener("click", async function () {
-      const message = "Hi — I’m testing a small spreadsheet-report automation service. If you spend time each week cleaning exports or rebuilding a report, I can inspect a redacted sample and show a tiny example first. A limited pilot starts at ₹999 after scope is agreed: one recurring CSV report, basic validation flags, a summary, and documented steps. No file upload to my server. Any paid work and billing would be supervised by my parent/guardian. Would this be useful for a workflow you already repeat?";
+      const message = "https://nichepilot-err.pages.dev/report-automation.html";
       try {
         await root.navigator.clipboard.writeText(message);
-        setFeedback("Intro message copied. Share it only with a trusted business contact through your parent/guardian.", false);
+        setFeedback("Tool link copied. You can share it publicly wherever useful tools are welcome.", false);
       } catch (_error) {
-        setFeedback("Clipboard access is unavailable. The intro message is available below to copy manually.", true);
+        setFeedback("Clipboard access is unavailable. Copy the page URL from the address bar.", true);
         root.document.getElementById("intro-message").hidden = false;
       }
     });
