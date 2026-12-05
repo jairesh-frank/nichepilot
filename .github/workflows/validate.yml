@@ -1,0 +1,34 @@
+name: NichePilot validation
+
+on:
+  push:
+    branches:
+      - main
+      - first-revenue-pilot
+    paths-ignore:
+      - "docs/research.md"
+      - "docs/index.html"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Check JavaScript syntax
+        run: node --check docs/report-tool.js
+      - name: Run browser-tool tests
+        run: node --test tests/report_tool.test.cjs
