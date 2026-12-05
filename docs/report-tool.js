@@ -69,7 +69,7 @@
     if (rows.length < 2) throw new Error("The CSV needs a header row and at least one data row.");
     const originalHeaders = rows[0].map((cell) => String(cell).trim());
     const headers = originalHeaders.map(normalizeHeader);
-    const idIndex = findHeader(headers, ["order_id", "order_number", "order_no", "invoice_id", "transaction_id", "id"]);
+    const idIndex = findHeader(headers, ["order_id", "order_number", "order_no", "invoice_id", "invoice_number", "transaction_id", "id"]);
     const dateIndex = findHeader(headers, ["order_date", "date", "created_at", "created", "invoice_date"]);
     const amountIndex = findHeader(headers, ["amount", "total", "order_total", "invoice_total", "grand_total", "net_amount", "sales"]);
     const statusIndex = findHeader(headers, ["status", "order_status", "payment_status"]);
