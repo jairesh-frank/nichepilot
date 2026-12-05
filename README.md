@@ -1,4 +1,4 @@
-# NichePilot v3.4
+# NichePilot v3.5
 
 NichePilot is a free, scheduled research aid that screens recent public discussions for concrete problem descriptions, named workarounds, and explicit buying-language signals.
 
@@ -37,3 +37,10 @@ The research run writes `docs/research.md` and `docs/index.html`. It may take se
 ## First revenue pilot
 
 A browser-local CSV report demo is available at `docs/report-automation.html`. See `FIRST_REVENUE_PILOT.md` for the narrow scope, starting quote, privacy limits, and guardian-supervised commercial requirements. The demo is a proof-of-work sample, not evidence of existing customers or guaranteed income.
+
+
+## Search-driven distribution
+
+The primary public utility is a free CSV order report checker at docs/report-automation.html. The tool runs in the browser and does not upload CSV contents. docs/sitemap.xml and docs/robots.txt help search engines discover the two public HTML pages. Search indexing and ranking are not guaranteed; the page should remain useful and accurate rather than multiplying thin SEO pages.
+
+The report checker is limited to CSV exports with order ID and amount fields. It flags duplicate IDs, missing or invalid dates and amounts, and calculates totals by status. Results are not accounting or tax advice and the demo assumes one INR currency.
