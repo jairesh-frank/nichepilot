@@ -1,54 +1,54 @@
-# NichePilot — zero-cost opportunity discovery starter
+# NichePilot v2
 
-NichePilot is a small scheduled research system. It reads public RSS feeds, identifies repeated phrases in item titles, and publishes a transparent research report. It does not claim that a phrase has search volume, customer demand, or profit potential.
+A free, scheduled problem-discovery prototype. It searches public Hacker News comments and Stack Overflow questions for explicit descriptions of friction, workarounds, urgency, and pricing language.
 
-## Architecture
-- GitHub repository: stores code and runs scheduled Python jobs.
-- GitHub Actions: runs the research workflow weekly and on demand.
-- Cloudflare Pages: hosts the static report website.
-- Python standard library: no Python package installation required.
+## What it does
 
-## Account and age requirements
-Create and use accounts only if you meet each provider's age requirements and local rules. Do not enter a false birth date or bypass verification. If a provider requires an adult account holder, an eligible parent or guardian must own and supervise that account and its obligations.
+- Uses free public APIs; no API keys or Python packages required.
+- Searches a rolling 30-day window.
+- Deduplicates discussion items.
+- Scores explicit pain/workaround/pricing/urgency language with a visible heuristic.
+- Groups evidence into broad problem areas.
+- Generates `docs/index.html` and `docs/research.md`.
+- GitHub Actions refreshes the site every Monday at 02:30 UTC (08:00 India time) and can be run manually.
 
-## Setup
-1. Create a GitHub repository named `nichepilot`. A public repository is simplest for this starter.
-2. Download and extract this ZIP.
-3. Upload the contents of the extracted `nichepilot-starter` folder to the repository root, preserving `.github/workflows/`.
-4. Commit the files to the `main` branch.
-5. In GitHub, open **Actions** and select **NichePilot weekly research**.
-6. Click **Run workflow**. Wait for the run to complete.
-7. In the repository, open `docs/research.md` to see the report.
-8. For public website hosting, connect the repository to Cloudflare Pages using an account whose holder is eligible under Cloudflare's current terms:
-   - Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-   - Choose the `nichepilot` repository.
-   - Framework preset: **None**.
-   - Build command: leave blank.
-   - Build output directory: `docs`.
-   - Deploy.
-9. Cloudflare Pages will deploy the static files and redeploy when the connected branch receives updates.
+## Important limitations
 
-Do not configure GitHub Pages for the commercial website. GitHub Pages is not intended for sites primarily directed at facilitating commercial transactions or commercial SaaS.
+This is **not an AI model**, not a representative market survey, and not proof of customer demand or willingness to pay. It does not estimate search volume, market size, or revenue. A score is only a way to prioritize which links to inspect. The sources are currently technical/founder-oriented, so the results may overrepresent software problems.
 
-## Schedule
-The workflow runs every Monday at 02:00 UTC (07:30 India time). Scheduled GitHub Actions runs can be delayed. You can run it manually from Actions.
+## Run locally
 
-## Cost controls
-- This starter uses Python's standard library and does not call an AI API.
-- It contains no paid API, paid fallback, payment integration, or billing setup.
-- GitHub Actions has service limits and terms; keep the workflow short.
-- Cloudflare Pages free-plan limits and terms apply.
-- No custom domain is included.
+Requires Python 3.10+:
 
-## What the score means
-The score is a transparent heuristic based on repeated phrases and how many feeds mention them. It is not keyword-volume data, proof of customer demand, low-competition evidence, or a prediction of income.
+```bash
+python researcher.py
+```
 
-## Safety and quality
-- Treat RSS items as untrusted public input.
-- Do not scrape sites aggressively or republish other people's writing.
-- Use source links for research, and write original explanations.
-- Do not automatically send emails, sign agreements, apply to affiliate programs, spend money, or collect sensitive visitor information.
-- Do not publish a page until its claims, sources, links, and usefulness have been reviewed.
+Then open `docs/index.html` in a browser.
 
-## Next milestone
-Validate one problem with evidence from multiple sources and build one useful original resource around it. Only then consider adding an AI API, after checking the current account eligibility, pricing, quotas, data-use terms, and privacy implications.
+## Update the existing GitHub repository
+
+1. Download and extract the v2 ZIP.
+2. Open GitHub Desktop and select the existing `nichepilot` repository.
+3. In GitHub Desktop choose **Repository → Show in Explorer**.
+4. Copy the new `researcher.py`, `.github` folder, and `README.md` into that repository folder, replacing existing files when Windows asks.
+5. Do not delete the repository's `.git` folder.
+6. Back in GitHub Desktop, review the changed files.
+7. Enter summary `Upgrade NichePilot research engine` and click **Commit to main**.
+8. Click **Push origin**.
+9. On GitHub, open the repository → **Actions** → **NichePilot weekly research** → **Run workflow** → **Run workflow**.
+10. Wait for the run to finish with a green check. Cloudflare Pages should automatically redeploy after the workflow commits the updated `docs` files.
+
+## Deployment
+
+Cloudflare Pages should remain connected to the same GitHub repository and production branch `main`, with:
+- Framework preset: None
+- Build command: blank
+- Build output directory: `docs`
+- Root directory: `/`
+
+No Cloudflare API token or environment variables are needed for this static site.
+
+## Responsible use
+
+Only use public pages within their published access rules. Do not bypass rate limits, logins, or access controls. Do not mass-message people from the research results. Validate problems respectfully with real users before building.
