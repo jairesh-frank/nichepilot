@@ -63,6 +63,57 @@ class ResearcherTests(unittest.TestCase):
         self.assertEqual(result["possible_user"], "small-business operator")
         self.assertGreaterEqual(result["evidence_score"], 5)
 
+    def test_specific_problem_families_split_same_broad_area(self):
+        build_issue = self.base_item(
+            source="Stack Overflow",
+            title="Developer cannot get Gradle build to finish",
+            text="I can't get our Android project to build because Gradle dependency resolution keeps failing. I have tried manually clearing the cache.",
+            thread_id="build-issue",
+        )
+        sync_issue = self.base_item(
+            source="Stack Overflow",
+            title="Developer cannot keep API data in sync between tools",
+            text="I can't keep data synced between two apps because the API integration is unreliable. I manually export the CSV every day.",
+            thread_id="sync-issue",
+        )
+        analysed = [researcher.analyse_item(build_issue), researcher.analyse_item(sync_issue)]
+        self.assertEqual(analysed[0]["category"], "Developer workflows")
+        self.assertEqual(analysed[1]["category"], "Developer workflows")
+        clusters = researcher.make_clusters(analysed)
+        self.assertEqual(len(clusters), 2)
+        self.assertEqual(
+            {cluster["problem_family"] for cluster in clusters},
+            {"Developer build and dependency failures", "API integration and data synchronisation"},
+        )
+
+    def test_problem_statement_is_selected_from_source_text(self):
+        item = self.base_item(
+            text="The tool has several settings. I spend hours every week manually copying invoice data into a spreadsheet, and it is tedious. The dashboard is blue.",
+        )
+        result = researcher.analyse_item(item)
+        self.assertEqual(
+            result["problem_statement"],
+            "I spend hours every week manually copying invoice data into a spreadsheet, and it is tedious.",
+        )
+
+    def test_unclassified_problem_threads_are_not_merged(self):
+        first = self.base_item(
+            title="Manual process for sorting physical notes",
+            text="I keep struggling with a manual process for sorting my physical notes. It is frustrating.",
+            thread_id="notes-1",
+        )
+        second = self.base_item(
+            title="Manual process for organising printed sketches",
+            text="I keep struggling with a manual process for organising my printed sketches. It is frustrating.",
+            thread_id="notes-2",
+        )
+        clusters = researcher.make_clusters([
+            researcher.analyse_item(first),
+            researcher.analyse_item(second),
+        ])
+        self.assertEqual(len(clusters), 2)
+        self.assertTrue(all(not cluster["family_specific"] for cluster in clusters))
+
     def test_hn_replies_in_same_story_count_as_one_thread(self):
         first = researcher.analyse_item(self.base_item(thread_id="same-story", text="Our shop manually compiles invoices in Excel. It is tedious and takes hours."))
         second = researcher.analyse_item(self.base_item(thread_id="same-story", text="I have to copy-paste all the sales data into a spreadsheet every week. It is frustrating."))
@@ -97,6 +148,8 @@ class ResearcherTests(unittest.TestCase):
         self.assertIn("does not prove demand", report)
         self.assertIn("Research priority ranking", page)
         self.assertIn("No direct buying language", page)
+        self.assertIn("Specific problem family", page)
+        self.assertIn("Source problem statement", page)
         self.assertIn("research.md", page)
 
     def test_fetch_json_retries_http_429_and_honours_retry_after(self):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NichePilot v3: filter public discussion data into inspectable problem evidence.
+"""NichePilot v3.2: turn public discussion data into inspectable, specific problem-family evidence.
 
 Uses only Python's standard library and public Hacker News / Stack Exchange APIs.
 This is a heuristic research aid, not proof of demand, willingness to pay, or revenue.
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
-USER_AGENT = "NichePilotResearch/3.1 (public API research; see github.com/jairesh-frank/nichepilot)"
+USER_AGENT = "NichePilotResearch/3.2 (public API research; see github.com/jairesh-frank/nichepilot)"
 DAYS_BACK = 30
 MAX_HN_PER_QUERY = 40
 MAX_SE_PER_QUERY = 30
@@ -96,6 +96,24 @@ CATEGORY_PATTERNS = (
     ("Research and information", r"\b(citation|bibliography|academic paper|research paper|source tracking|pdf annotation|document search|knowledge base)\b"),
     ("Personal productivity", r"\b(calendar|scheduling|reminder|task management|meeting notes|personal workflow|time tracking)\b"),
     ("Developer workflows", r"\b(api|developer|deploy\w*|debug\w*|code|github|database|software|terminal|ci/cd|compiler|build process|git)\b"),
+)
+
+# Specific families are intentionally narrower than the broad display categories.
+# A family is assigned only when a concrete task/workflow term is present. Otherwise
+# the candidate remains an individually reviewable, unclassified item.
+PROBLEM_FAMILY_PATTERNS = (
+    ("Invoice creation and payment follow-up", r"\b(invoice|invoicing|billing|accounts receivable|payment reminder|overdue payment)\b"),
+    ("Inventory and stock tracking", r"\b(inventory|stock control|stock level|reorder point|warehouse stock)\b"),
+    ("Spreadsheet and CSV data cleanup", r"\b(csv|spreadsheet|excel|google sheets|pivot table|data cleaning|column mapping)\b"),
+    ("Manual data transfer between tools", r"\b(copy[ -]?paste|retype|re-?enter|export(?:ing)? and import(?:ing)?|move data between|transfer data between)\b"),
+    ("Scheduling and appointment coordination", r"\b(appointment|booking|calendar sync|scheduling|reschedul\w*|availability coordination)\b"),
+    ("Developer build and dependency failures", r"\b(gradle|build fail\w*|dependency resolution|package install|compiler error|compilation error|lockfile)\b"),
+    ("API integration and data synchronisation", r"\b(api integration|api.*sync|sync.*api|webhook|data sync|data in sync|synchroni[sz]\w*|integration between|api request)\b"),
+    ("Debugging and error diagnosis", r"\b(stack trace|debug\w*|error message|runtime error|exception|reproduc\w* bug)\b"),
+    ("Research citations and source management", r"\b(citation|bibliography|reference manager|source tracking|academic reference)\b"),
+    ("PDF and document search", r"\b(pdf annotation|search(?:ing)? (?:inside )?pdf|document search|extract(?:ing)? text from pdf|pdf viewer)\b"),
+    ("Email and message coordination", r"\b(email thread|email chain|shared inbox|message coordination|whatsapp group|slack thread)\b"),
+    ("Task and time tracking", r"\b(time tracking|timesheet|task management|task tracking|work log|billable hours)\b"),
 )
 
 ROLE_PATTERNS = (
@@ -337,6 +355,41 @@ def matched_workarounds(combined: str) -> list[str]:
     return [label for label, pattern in WORKAROUND_PATTERNS.items() if re.search(pattern, combined, re.I)]
 
 
+def infer_problem_family(item: dict, combined: str) -> str | None:
+    """Assign a narrow, rule-based problem family, preferring title and tags over body mentions."""
+    focused = " ".join((item.get("title", ""), " ".join(item.get("tags", []))))
+    body = combined[:900]
+    for text in (focused, body):
+        for family, pattern in PROBLEM_FAMILY_PATTERNS:
+            if re.search(pattern, text, re.I):
+                return family
+    return None
+
+
+def extract_problem_statement(item: dict) -> str:
+    """Return the strongest source sentence describing the problem, not generated copy."""
+    text = clean_text(item.get("text", ""))
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    if not sentences:
+        return clean_text(item.get("title", ""))[:280] or "Not extracted from source text"
+
+    ranked = []
+    for sentence in sentences:
+        lower = sentence.lower()
+        has_pain = any(re.search(pattern, lower, re.I) for pattern in PAIN_PATTERNS.values())
+        has_personal = bool(re.search(r"\b(i|we|my|our|my team|our team)\b", lower, re.I))
+        has_workaround = bool(matched_workarounds(lower))
+        has_request = bool(DIRECT_PROBLEM_RE.search(lower))
+        score = (2 if has_personal else 0) + (2 if has_pain else 0) + (1 if has_workaround else 0) + (1 if has_request else 0)
+        ranked.append((score, min(len(sentence), 260), sentence))
+
+    ranked.sort(key=lambda entry: (entry[0], -abs(entry[1] - 150)), reverse=True)
+    if ranked[0][0] == 0:
+        return clean_text(item.get("title", ""))[:280] or "No problem sentence confidently extracted"
+    best = ranked[0][2]
+    return best[:280] + ("…" if len(best) > 280 else "")
+
+
 def analyse_item(item: dict) -> dict:
     combined = (item.get("title", "") + " " + item.get("text", "")).lower()
     pain = [name for name, pattern in PAIN_PATTERNS.items() if re.search(pattern, combined, re.I)]
@@ -368,6 +421,8 @@ def analyse_item(item: dict) -> dict:
         "personal_frame": personal_frame,
         "problem_frame": problem_frame,
         "category": classify(item, combined),
+        "problem_family": infer_problem_family(item, combined),
+        "problem_statement": extract_problem_statement(item),
         "possible_user": infer_user_context(combined),
         "evidence_score": score,
         "actionable": problem_frame and score >= 3,
@@ -414,21 +469,30 @@ def priority_index(items: list[dict]) -> int:
 
 
 def make_clusters(items: list[dict]) -> list[dict]:
+    """Group by narrow problem family; do not merge unknown problems by broad area."""
     groups: dict[str, list[dict]] = defaultdict(list)
-    for item in items:
-        if item.get("actionable"):
-            groups[item["category"]].append(item)
+    for index, item in enumerate(items):
+        if not item.get("actionable"):
+            continue
+        family = item.get("problem_family")
+        # Unknown items are deliberately kept separate rather than implying a shared niche.
+        key = "family:" + family if family else "unclassified:" + str(item.get("thread_id") or item.get("url") or index)
+        groups[key].append(item)
 
     results = []
-    for category, group in groups.items():
-        group.sort(key=lambda x: (x["evidence_score"], bool(x["workarounds"]), x.get("engagement", 0)), reverse=True)
+    for key, group in groups.items():
+        group.sort(key=lambda x: (x.get("evidence_score", 0), bool(x.get("workarounds")), x.get("engagement", 0)), reverse=True)
         authors = {x.get("source", "") + ":" + x.get("author_id", "") for x in group if x.get("author_id")}
         sources = sorted({x.get("source", "") for x in group if x.get("source")})
-        # No category is labelled high-confidence: two public platforms are not customer validation.
+        family = group[0].get("problem_family")
+        categories = Counter(x.get("category", "Other / needs review") for x in group)
+        category = categories.most_common(1)[0][0]
         confidence = "Low"
-        if len(group) >= 8 and len(authors) >= 6 and len(sources) >= 2:
+        if family and len(group) >= 8 and len(authors) >= 6 and len(sources) >= 2:
             confidence = "Moderate coverage"
         results.append({
+            "problem_family": family or "Unclassified — review manually",
+            "family_specific": bool(family),
             "category": category,
             "items": group,
             "thread_count": len({x.get("thread_id") for x in group}),
@@ -438,8 +502,8 @@ def make_clusters(items: list[dict]) -> list[dict]:
             "score": priority_index(group),
             "confidence": confidence,
             "common_terms": recurring_terms(group),
-            "workaround_count": sum(bool(x["workarounds"]) for x in group),
-            "buying_count": sum(bool(x["payment_signal"]) for x in group),
+            "workaround_count": sum(bool(x.get("workarounds")) for x in group),
+            "buying_count": sum(bool(x.get("payment_signal")) for x in group),
         })
     results.sort(key=lambda x: (x["score"], x["thread_count"]), reverse=True)
     return results
@@ -467,20 +531,22 @@ def markdown_report(items, clusters, metrics, errors, generated, cutoff, raw_cou
         "",
         "## Research priority ranking",
         "",
-        "| Area | Priority index | Candidate threads | Source accounts | Source platforms | Evidence coverage |",
-        "|---|---:|---:|---:|---:|---|",
+        "| Specific problem family | Broad area | Priority index | Candidate threads | Source accounts | Source platforms | Evidence coverage |",
+        "|---|---|---:|---:|---:|---:|---|",
     ]
     for cluster in clusters:
         lines.append(
-            f"| {cluster['category']} | {cluster['score']}/100 | {cluster['thread_count']} | "
+            f"| {cluster['problem_family']} | {cluster['category']} | {cluster['score']}/100 | {cluster['thread_count']} | "
             f"{cluster['author_count']} | {cluster['source_count']} | {cluster['confidence']} |"
         )
     if not clusters:
-        lines.append("| No candidate areas this run | 0 | 0 | 0 | 0 | Low |")
+        lines.append("| No candidate problem families this run | — | 0 | 0 | 0 | 0 | Low |")
 
     lines += ["", "## Candidate problems to inspect", ""]
     for cluster in clusters:
-        lines += [f"### {cluster['category']} — {cluster['confidence']} evidence coverage", ""]
+        lines += [f"### {cluster['problem_family']} — {cluster['category']} — {cluster['confidence']} evidence coverage", ""]
+        if not cluster["family_specific"]:
+            lines.append("- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.")
         if cluster["common_terms"]:
             lines.append("- Repeated title terms: " + ", ".join(cluster["common_terms"]))
         lines.append(f"- Distinct discussion threads: {cluster['thread_count']}; named workarounds: {cluster['workaround_count']}; explicit buying signals: {cluster['buying_count']}")
@@ -488,6 +554,7 @@ def markdown_report(items, clusters, metrics, errors, generated, cutoff, raw_cou
         for item in cluster["items"][:8]:
             lines.append(f"- **[{item['title'] or 'Untitled discussion'}]({item['url']})** — {item['source_label']}; {fmt_date(item.get('created'))}; evidence {item['evidence_score']}/10")
             lines.append(f"  - Possible user context: {item['possible_user']}")
+            lines.append(f"  - Source problem statement: {item['problem_statement']}")
             lines.append(f"  - Problem signals: {', '.join(item['pain_signals']) or 'not clear'}")
             lines.append(f"  - Workaround: {', '.join(item['workarounds']) or 'not identified'}")
             lines.append(f"  - Buying evidence: {item['payment_evidence']}")
@@ -530,6 +597,8 @@ def markdown_report(items, clusters, metrics, errors, generated, cutoff, raw_cou
         "- Source accounts are counted for coverage but are not displayed. Different handles do not establish independent customers or buyers.",
         "- Explicit buying evidence is intentionally strict. Generic words such as 'pricing', 'expensive', or 'subscription' are not treated as intent to purchase.",
         "- Priority formula: logarithmic thread-volume component (max 35) + mean evidence quality (max 30) + workaround share (max 15) + explicit buying-language share (max 12) + urgency share (max 8).",
+        "- Specific problem families are assigned with transparent keyword rules; unmatched problems are kept separate rather than grouped into invented patterns.",
+        "- The problem statement is selected from an original source sentence; it is not an AI-generated interpretation.",
         "- No LLM, paid API, market-size provider, or automated competitor crawler is used.",
         "- API search results are not representative of the global market and skew toward technical discussions.",
     ]
@@ -540,13 +609,13 @@ def html_page(items, clusters, metrics, errors, generated, cutoff, raw_count, ex
     rows = []
     for cluster in clusters:
         rows.append(
-            "<tr><td>" + esc(cluster["category"]) + "</td><td><strong>" + str(cluster["score"]) +
+            "<tr><td>" + esc(cluster["problem_family"]) + "</td><td>" + esc(cluster["category"]) + "</td><td><strong>" + str(cluster["score"]) +
             "/100</strong></td><td>" + str(cluster["thread_count"]) + "</td><td>" +
             str(cluster["author_count"]) + "</td><td>" + str(cluster["source_count"]) +
             "</td><td>" + esc(cluster["confidence"]) + "</td></tr>"
         )
     if not rows:
-        rows.append('<tr><td colspan="6">No candidate problem areas passed the stricter filters in this run.</td></tr>')
+        rows.append('<tr><td colspan="7">No candidate problem families passed the stricter filters in this run.</td></tr>')
 
     cards = []
     for cluster in clusters:
@@ -557,10 +626,11 @@ def html_page(items, clusters, metrics, errors, generated, cutoff, raw_count, ex
             excerpt = item["text"][:360]
             cards.append(
                 '<article class="item"><div class="meta">' + esc(item["source_label"]) + " · " +
-                esc(cluster["category"]) + " · " + fmt_date(item.get("created")) +
+                esc(cluster["problem_family"]) + " · " + esc(cluster["category"]) + " · " + fmt_date(item.get("created")) +
                 ' · evidence ' + str(item["evidence_score"]) + '/10</div><h3><a href="' + esc(item["url"]) +
                 '" target="_blank" rel="noopener noreferrer">' + esc(item["title"] or "Discussion") +
                 '</a></h3><p class="context"><b>Possible user:</b> ' + esc(item["possible_user"]) +
+                '</p><p class="context"><b>Source problem statement:</b> ' + esc(item["problem_statement"]) +
                 '</p><p>' + esc(excerpt) + '</p><div class="tags">' + tags +
                 '</div><p class="detail"><b>Workaround:</b> ' + esc(workaround) +
                 '</p><p class="detail"><b>Commercial signal:</b> ' + esc(buying) + '</p></article>'
@@ -596,11 +666,11 @@ table{{width:100%;border-collapse:collapse;text-align:left}}th,td{{padding:11px 
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}}.item{{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}}.item h3{{font-size:17px;line-height:1.35;margin:8px 0}}a{{color:var(--blue);text-decoration:none}}a:hover{{text-decoration:underline}}.context{{font-size:13px;color:#47536a}}.detail{{font-size:13px;margin:7px 0}}.tags{{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}}.tag{{font-size:11px;background:#eef2ff;color:#314a9a;border-radius:999px;padding:3px 8px}}.btn{{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--blue);color:#fff;font-weight:600;margin-right:8px}}.btn.secondary{{background:#fff;color:var(--blue);border:1px solid var(--line)}}footer{{color:var(--muted);font-size:13px;margin:26px 0}}.warning{{background:#fff7e8;border-color:#f0d9a8}}
 @media(max-width:600px){{main{{margin:24px auto;padding:0 14px}}.panel{{padding:15px}}table{{font-size:13px}}th,td{{padding:8px 5px}}}}
 </style></head><body><main>
-<header><h1>NichePilot</h1><div class="sub">Problem evidence from recent public discussions · updated {esc(generated.strftime('%Y-%m-%d %H:%M UTC'))}</div></header>
+<header><h1>NichePilot</h1><div class="sub">Specific problem families from recent public discussions · updated {esc(generated.strftime('%Y-%m-%d %H:%M UTC'))}</div></header>
 <section class="panel notice"><b>Research signals, not market proof.</b> NichePilot filters public discussion for concrete problem descriptions and workarounds. It does not prove demand, willingness to pay, market size, or income.</section>
 <div class="stats"><div class="stat"><b>{raw_count}</b><span>Recent discussion threads collected</span></div><div class="stat"><b>{len(items)}</b><span>Candidate problem threads</span></div><div class="stat"><b>{excluded_count}</b><span>Generic / weak mentions filtered</span></div><div class="stat"><b>{buying_count}</b><span>Direct buying-language signals</span></div></div>
-<section class="panel"><h2>Research priority ranking</h2><div style="overflow-x:auto"><table><thead><tr><th>Area</th><th>Priority</th><th>Threads</th><th>Authors</th><th>Sources</th><th>Coverage</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="muted">Priority index formula and limitations are documented in the full report. It is not a demand score.</p></section>
-<section><h2>Candidate problems to inspect</h2><div class="grid">{cards_html}</div></section>
+<section class="panel"><h2>Research priority ranking</h2><div style="overflow-x:auto"><table><thead><tr><th>Specific problem family</th><th>Broad area</th><th>Priority</th><th>Threads</th><th>Authors</th><th>Sources</th><th>Coverage</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="muted">Family labels use explicit keyword rules. Unclassified items stay separate; the priority index is not a demand score.</p></section>
+<section><h2>Specific problem families to inspect</h2><div class="grid">{cards_html}</div></section>
 <section class="panel"><h2>Commercial evidence</h2><p>{esc(buying_note)}</p><p class="muted">Only direct statements such as “would pay” count. “Pricing” or “expensive” alone does not.</p></section>
 <section class="panel"><h2>Collection status</h2><ul>{''.join(source_lines)}</ul><p class="muted">Collection window: {esc(cutoff.strftime('%Y-%m-%d'))} to {esc(generated.strftime('%Y-%m-%d'))} UTC. Stack Overflow dates are checked locally after the API response.</p></section>
 {warning_panel}
