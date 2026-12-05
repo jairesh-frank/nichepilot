@@ -1,4 +1,6 @@
 import unittest
+from unittest import mock
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 import researcher
@@ -96,6 +98,55 @@ class ResearcherTests(unittest.TestCase):
         self.assertIn("Research priority ranking", page)
         self.assertIn("No direct buying language", page)
         self.assertIn("research.md", page)
+
+    def test_fetch_json_retries_http_429_and_honours_retry_after(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"ok": true}'
+
+        throttled = urllib.error.HTTPError(
+            "https://example.com", 429, "Too Many Requests", {"Retry-After": "0"}, None
+        )
+        with mock.patch.object(researcher.urllib.request, "urlopen", side_effect=[throttled, FakeResponse()]) as urlopen:
+            with mock.patch.object(researcher.time, "sleep") as sleep:
+                result = researcher.fetch_json("https://example.com")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(0.0)
+
+    def test_fetch_json_does_not_retry_non_transient_http_error(self):
+        not_found = urllib.error.HTTPError(
+            "https://example.com", 404, "Not Found", {}, None
+        )
+        with mock.patch.object(researcher.urllib.request, "urlopen", side_effect=not_found) as urlopen:
+            with self.assertRaises(urllib.error.HTTPError):
+                researcher.fetch_json("https://example.com")
+        self.assertEqual(urlopen.call_count, 1)
+
+    def test_retry_delay_respects_long_server_wait_without_shortening_it(self):
+        self.assertEqual(researcher._retry_delay("180", 0), 180.0)
+
+    def test_throttle_without_retry_after_uses_slower_pause(self):
+        throttled = urllib.error.HTTPError(
+            "https://example.com", 429, "Too Many Requests", {}, None
+        )
+        class FakeResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b'{"ok": true}'
+        with mock.patch.object(researcher.urllib.request, "urlopen", side_effect=[throttled, FakeResponse()]):
+            with mock.patch.object(researcher.time, "sleep") as sleep:
+                researcher.fetch_json("https://example.com")
+        sleep.assert_called_once_with(15.0)
 
 
 if __name__ == "__main__":

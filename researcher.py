@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import html
 import json
+import email.utils
 import math
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -19,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
-USER_AGENT = "NichePilotResearch/3.0 (public API research; see github.com/jairesh-frank/nichepilot)"
+USER_AGENT = "NichePilotResearch/3.1 (public API research; see github.com/jairesh-frank/nichepilot)"
 DAYS_BACK = 30
 MAX_HN_PER_QUERY = 40
 MAX_SE_PER_QUERY = 30
@@ -145,13 +147,54 @@ def is_recent(value, cutoff: datetime, now: datetime | None = None) -> bool:
     return parsed is not None and cutoff <= parsed <= upper
 
 
-def fetch_json(url: str, timeout: int = 25):
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-    )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8", "replace"))
+def _retry_delay(retry_after: str | None, attempt: int) -> float:
+    """Return a bounded retry delay, preferring the server's Retry-After value."""
+    if retry_after:
+        try:
+            return max(0.0, float(retry_after))
+        except (TypeError, ValueError):
+            try:
+                retry_at = email.utils.parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return max(0.0, (retry_at.astimezone(timezone.utc) - utc_now()).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return min(2 ** (attempt + 1), 8.0)
+
+
+def fetch_json(url: str, timeout: int = 25, retries: int = 2):
+    """Fetch JSON with a small retry budget for throttling and transient failures.
+
+    HTTP 429/5xx responses honour Retry-After. If a server requests a wait longer
+    than two minutes, stop and report the response rather than retrying early.
+    """
+    retryable_statuses = {429, 500, 502, 503, 504}
+    for attempt in range(retries + 1):
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as exc:
+            if exc.code not in retryable_statuses or attempt >= retries:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            if exc.code == 429 and not retry_after:
+                # A throttle response without a delay still deserves a slower pause.
+                delay = min(15.0 * (2 ** attempt), 60.0)
+            else:
+                delay = _retry_delay(retry_after, attempt)
+            if delay > 120:
+                raise
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt >= retries:
+                raise
+            time.sleep(min(2 ** attempt, 4.0))
+    raise RuntimeError("JSON request exhausted its retry budget")
 
 
 def clean_text(value: str) -> str:
@@ -175,6 +218,8 @@ def collect_hacker_news(errors: list[str], metrics: dict, cutoff: datetime, now:
         url = "https://hn.algolia.com/api/v1/search_by_date?" + params
         try:
             payload = fetch_json(url)
+            if payload.get("error"):
+                raise RuntimeError(f"Hacker News API error: {payload.get('error')}")
             metrics["Hacker News"]["queries"] += 1
             for hit in payload.get("hits", []):
                 text = clean_text(hit.get("comment_text") or "")
@@ -225,6 +270,11 @@ def collect_stackexchange(errors: list[str], metrics: dict, cutoff: datetime, no
         url = "https://api.stackexchange.com/2.3/search/advanced?" + params
         try:
             payload = fetch_json(url)
+            if payload.get("error_id"):
+                raise RuntimeError(
+                    f"Stack Exchange API error {payload.get('error_id')}: "
+                    f"{payload.get('error_name', 'unknown')} — {payload.get('error_message', 'no details')}"
+                )
             metrics["Stack Overflow"]["queries"] += 1
             if "quota_remaining" in payload:
                 metrics["Stack Overflow"]["quota_remaining"] = payload.get("quota_remaining")

@@ -1,4 +1,4 @@
-# NichePilot v3
+# NichePilot v3.1
 
 NichePilot is a free, scheduled research aid that screens recent public discussions for concrete problem descriptions, named workarounds, and explicit buying-language signals.
 
@@ -12,6 +12,7 @@ NichePilot is a free, scheduled research aid that screens recent public discussi
 - Estimates the possible user context, problem category, workaround type, and evidence strength for human review.
 - Generates `docs/research.md` and `docs/index.html`.
 - Runs weekly on Monday at 02:30 UTC (08:00 India time) and can be triggered manually.
+- Retries transient HTTP throttles/server errors with a small bounded budget, honours `Retry-After`, and stops rather than retrying early when the requested wait is too long. Stack Exchange API-level errors are surfaced in the report.
 - Uses only Python's standard library. No API keys, paid APIs, or third-party Python packages are required.
 
 ## Important limitations
