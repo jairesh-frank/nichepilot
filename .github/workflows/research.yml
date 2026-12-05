@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - nichepilot-v3.3
+      - first-revenue-pilot
     paths-ignore:
       - "docs/**"
   workflow_dispatch:
@@ -31,6 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
+      - name: Run browser-tool tests
+        run: node --test tests/report_tool.test.cjs
       - name: Run public-source research
         run: python researcher.py
       - name: Research open-source alternatives
@@ -44,5 +47,7 @@ jobs:
             echo "No report changes to commit."
           else
             git commit -m "Refresh NichePilot problem evidence"
-            git push
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi

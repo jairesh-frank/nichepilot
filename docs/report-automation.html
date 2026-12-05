@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try a private, browser-local CSV report demo. NichePilot can turn one recurring spreadsheet workflow into a repeatable report.">
+  <meta name="robots" content="index,follow">
+  <title>Spreadsheet Report Automation — NichePilot</title>
+  <style>
+    :root{--ink:#172033;--muted:#657187;--line:#e4e9f0;--blue:#315ee8;--bg:#f6f8fc;--green:#147d52;--red:#a62f36}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:1040px;margin:38px auto;padding:0 20px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    header{margin-bottom:24px}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.2px;line-height:1.12;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+    .eyebrow,.muted,.meta{color:var(--muted);font-size:13px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:17px 0;box-shadow:0 5px 22px #1c2c4a08}
+    .hero{padding:28px;background:linear-gradient(135deg,#fff 0%,#f0f4ff 100%)}.tag{display:inline-block;background:#eef2ff;color:#314a9a;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:650}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-width:0}.stat b{display:block;font-size:22px;overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:12px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}button,.button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}
+    button.secondary,.button.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+    input[type=file]{max-width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}.feedback{margin-top:12px;color:var(--green);font-size:14px}.feedback.error{color:var(--red)}
+    .notice{background:#fff7df;border-color:#f0dfad}.price{font-size:28px;font-weight:750;letter-spacing:-.8px}.checklist{padding-left:20px}.checklist li{margin:5px 0}
+    table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+    .table-wrap{overflow-x:auto}footer{margin:28px 0;color:var(--muted);font-size:13px}
+    @media(max-width:600px){main{margin:20px auto;padding:0 13px}.panel{padding:15px}.hero{padding:20px}}
+  </style>
+  <script src="report-tool.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow"><a href="index.html">← NichePilot research dashboard</a></div>
+    <h1>Stop rebuilding the same spreadsheet report every week.</h1>
+    <p class="muted">A small, privacy-first automation pilot for businesses that repeatedly clean exports, check missing values, and prepare summaries.</p>
+  </header>
+  <section class="panel hero">
+    <span class="tag">First paid pilot · tightly scoped</span>
+    <h2 style="font-size:24px;margin-top:12px">Turn one recurring CSV routine into a repeatable report.</h2>
+    <p>Start with one export you already use. The workflow can flag duplicate IDs, missing dates, unreadable amounts, and totals by status. For a real pilot, the exact fields and checks are mapped to the business’s existing file rather than asking it to change systems.</p>
+    <div class="grid">
+      <div class="stat"><b>₹999</b><span>Starting pilot price, after scope is agreed</span></div>
+      <div class="stat"><b>1 workflow</b><span>One recurring report, not a large software project</span></div>
+      <div class="stat"><b>Local-first</b><span>The demo processes files in this browser, not on a server</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Try the working demo</h2>
+    <p class="muted">Use the sample first, or choose a small CSV export with columns like <code>order_id, order_date, customer, amount, status</code>. The demo trims surrounding whitespace and flags basic anomalies. It does not silently delete or correct records.</p>
+    <input id="csv-file" type="file" accept=".csv,text/csv">
+    <div class="actions">
+      <button id="run-report">Analyse my CSV</button>
+      <button id="load-sample" class="secondary">Load sample data</button>
+      <button id="download-clean" class="secondary" disabled>Download trimmed CSV</button>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">No file is selected. Try the sample dataset.</p>
+    <section id="results" hidden>
+      <div class="grid" style="margin:16px 0">
+        <div class="stat"><b id="record-count">0</b><span>Non-empty records</span></div>
+        <div class="stat"><b id="amount-total">₹0</b><span>Sum of readable amounts</span></div>
+        <div class="stat"><b id="issue-count">0</b><span>Validation flags</span></div>
+        <div class="stat"><b id="duplicate-count">0</b><span>Duplicate IDs</span></div>
+      </div>
+      <div class="grid">
+        <div class="panel" style="margin:0"><h3>Amount by status</h3><div class="table-wrap"><table><thead><tr><th>Status</th><th>Amount</th></tr></thead><tbody id="status-body"></tbody></table></div></div>
+        <div class="panel" style="margin:0"><h3>Validation issues</h3><div class="table-wrap"><table><thead><tr><th>Row</th><th>Field</th><th>Issue</th></tr></thead><tbody id="issues-body"></tbody></table></div></div>
+      </div>
+      <p class="muted" id="summary-note"></p>
+    </section>
+    <p class="muted">Privacy: this static demo contains no analytics or upload endpoint. Your selected file is read by your browser only. Do not use confidential or personal customer data in a public demo.</p>
+  </section>
+  <section class="panel">
+    <h2>What the ₹999 pilot includes</h2>
+    <ul class="checklist">
+      <li>One recurring CSV/Excel export format.</li>
+      <li>One agreed summary/report view.</li>
+      <li>Basic checks for duplicates, missing values, and invalid formats.</li>
+      <li>A reusable local workflow and short handover instructions.</li>
+      <li>One revision after the first sample output.</li>
+    </ul>
+    <p class="muted">More files, integrations, live syncing, accounting/tax work, or ongoing support are outside this starter scope and need a separate quote. The pilot is offered only when the sample workflow is clear and feasible.</p>
+    <div class="notice panel">
+      <b>Important for a supervised student-run pilot</b>
+      <p class="muted">A parent or legal guardian must approve and supervise client communication, any agreement, data handling, and payment. Start with redacted sample data. Never accept passwords, bank logins, payment credentials, or full customer records through a chat message.</p>
+    </div>
+    <div class="actions"><button id="copy-brief">Copy a short introduction</button><a class="button secondary" href="index.html">Back to NichePilot</a></div>
+    <p id="intro-message" hidden>Hi — I’m testing a small spreadsheet-report automation service. If you spend time each week cleaning exports or rebuilding a report, I can inspect a redacted sample and show a tiny example first. A limited pilot starts at ₹999 after scope is agreed: one recurring CSV report, basic validation flags, a summary, and documented steps. No file upload to my server. Any paid work and billing would be supervised by my parent/guardian. Would this be useful for a workflow you already repeat?</p>
+  </section>
+  <section class="panel notice"><b>Not a promise of income.</b><p class="muted">This is a demonstration offer, not proof that buyers exist or that every spreadsheet can be automated. The first goal is one small, properly supervised paid pilot with a clear before/after result.</p></section>
+  <footer>Built with browser-native JavaScript. No sign-in, paid API, or server-side file processing. <a href="https://github.com/jairesh-frank/nichepilot">Source repository</a>.</footer>
+</main>
+</body>
+</html>

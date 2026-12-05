@@ -1,4 +1,4 @@
-# NichePilot v3.2
+# NichePilot v3.4
 
 NichePilot is a free, scheduled research aid that screens recent public discussions for concrete problem descriptions, named workarounds, and explicit buying-language signals.
 
@@ -33,3 +33,7 @@ python researcher.py
 ```
 
 The research run writes `docs/research.md` and `docs/index.html`. It may take several minutes and depends on the availability and rate limits of the public APIs.
+
+## First revenue pilot
+
+A browser-local CSV report demo is available at `docs/report-automation.html`. See `FIRST_REVENUE_PILOT.md` for the narrow scope, starting quote, privacy limits, and guardian-supervised commercial requirements. The demo is a proof-of-work sample, not evidence of existing customers or guaranteed income.
