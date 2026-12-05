@@ -654,8 +654,14 @@ def html_page(items, clusters, metrics, errors, generated, cutoff, raw_count, ex
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NichePilot screens recent public discussions for concrete user problems, workarounds, and explicit buying language.">
-<meta name="robots" content="index,follow"><title>NichePilot — Problem Evidence</title>
+<meta name="description" content="Free private CSV order report checker. Summarise amounts by status and flag duplicate order IDs, missing dates and invalid values in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nichepilot-err.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free CSV Order Report Checker | NichePilot">
+<meta property="og:description" content="Check a CSV order export, summarise amounts by status and flag basic data issues. Browser-local and free.">
+<meta property="og:url" content="https://nichepilot-err.pages.dev/">
+<title>Free CSV Order Report Checker | NichePilot</title>
 <style>
 :root{{--ink:#172033;--muted:#657187;--line:#e4e9f0;--blue:#315ee8;--bg:#f6f8fc;--green:#147d52}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}}

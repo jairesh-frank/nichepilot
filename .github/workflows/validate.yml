@@ -30,5 +30,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
         run: node --check docs/report-tool.js
+      - name: Validate sitemap XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('docs/sitemap.xml')"
+      - name: Check sitemap declaration
+        run: python -c "assert 'sitemap.xml' in open('docs/robots.txt').read()"
       - name: Run browser-tool tests
         run: node --test tests/report_tool.test.cjs

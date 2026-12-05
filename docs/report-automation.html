@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Try a private, browser-local CSV report demo. NichePilot can turn one recurring spreadsheet workflow into a repeatable report.">
+  <meta name="description" content="Free private CSV order report checker. Summarise amounts by status and flag duplicate order IDs, missing dates and unreadable values. Files stay in your browser.">
+  <link rel="canonical" href="https://nichepilot-err.pages.dev/report-automation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free CSV Order Report Checker | NichePilot">
+  <meta property="og:description" content="Check a CSV order export, summarise amounts by status and flag basic data issues. Browser-local, free and no sign-up.">
+  <meta property="og:url" content="https://nichepilot-err.pages.dev/report-automation.html">
   <meta name="robots" content="index,follow">
-  <title>Spreadsheet Report Automation — NichePilot</title>
+  <title>Free CSV Order Report Checker &amp; Duplicate Checker | NichePilot</title>
   <style>
     :root{--ink:#172033;--muted:#657187;--line:#e4e9f0;--blue:#315ee8;--bg:#f6f8fc;--green:#147d52;--red:#a62f36}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -28,22 +33,22 @@
 <main>
   <header>
     <div class="eyebrow"><a href="index.html">← NichePilot research dashboard</a></div>
-    <h1>Stop rebuilding the same spreadsheet report every week.</h1>
-    <p class="muted">A small, privacy-first automation pilot for businesses that repeatedly clean exports, check missing values, and prepare summaries.</p>
+    <h1>Check a CSV order export before you use it.</h1>
+    <p class="muted">A free, private CSV order report checker. Summarise amounts by status and spot duplicate order IDs, missing dates and unreadable values. No sign-up required.</p>
   </header>
   <section class="panel hero">
-    <span class="tag">First paid pilot · tightly scoped</span>
-    <h2 style="font-size:24px;margin-top:12px">Turn one recurring CSV routine into a repeatable report.</h2>
-    <p>Start with one export you already use. The workflow can flag duplicate IDs, missing dates, unreadable amounts, and totals by status. For a real pilot, the exact fields and checks are mapped to the business’s existing file rather than asking it to change systems.</p>
+    <span class="tag">Free browser-based tool · no sign-up</span>
+    <h2 style="font-size:24px;margin-top:12px">A quick check for order exports from spreadsheets and business systems.</h2>
+    <p>Select a CSV with an order ID and amount column. The tool checks basic row quality and calculates totals by status. It runs on your device: your file is not sent to a NichePilot server.</p>
     <div class="grid">
-      <div class="stat"><b>₹999</b><span>Starting pilot price, after scope is agreed</span></div>
-      <div class="stat"><b>1 workflow</b><span>One recurring report, not a large software project</span></div>
-      <div class="stat"><b>Local-first</b><span>The demo processes files in this browser, not on a server</span></div>
+      <div class="stat"><b>Free</b><span>No subscription or account</span></div>
+      <div class="stat"><b>CSV only</b><span>Export an Excel or Sheets file as CSV first</span></div>
+      <div class="stat"><b>Private</b><span>File contents stay in your browser</span></div>
     </div>
   </section>
   <section class="panel">
     <h2>Try the working demo</h2>
-    <p class="muted">Use the sample first, or choose a small CSV export with columns like <code>order_id, order_date, customer, amount, status</code>. The demo trims surrounding whitespace and flags basic anomalies. It does not silently delete or correct records.</p>
+    <p class="muted">Use the sample first, or choose a CSV export with columns like <code>order_id, order_date, customer, amount, status</code>. Export .xlsx files as CSV before using this tool. Duplicate rows are flagged, never silently deleted.</p>
     <input id="csv-file" type="file" accept=".csv,text/csv">
     <div class="actions">
       <button id="run-report">Analyse my CSV</button>
@@ -67,23 +72,23 @@
     <p class="muted">Privacy: this static demo contains no analytics or upload endpoint. Your selected file is read by your browser only. Do not use confidential or personal customer data in a public demo.</p>
   </section>
   <section class="panel">
-    <h2>What the ₹999 pilot includes</h2>
+    <h2>What this CSV checker does</h2>
     <ul class="checklist">
-      <li>One recurring CSV/Excel export format.</li>
-      <li>One agreed summary/report view.</li>
-      <li>Basic checks for duplicates, missing values, and invalid formats.</li>
-      <li>A reusable local workflow and short handover instructions.</li>
-      <li>One revision after the first sample output.</li>
+      <li>Counts non-empty data rows.</li>
+      <li>Flags missing or repeated order IDs.</li>
+      <li>Flags missing or unreadable dates and amounts.</li>
+      <li>Totals readable amounts by status.</li>
+      <li>Lets you download a whitespace-trimmed CSV without dropping flagged rows.</li>
     </ul>
-    <p class="muted">More files, integrations, live syncing, accounting/tax work, or ongoing support are outside this starter scope and need a separate quote. The pilot is offered only when the sample workflow is clear and feasible.</p>
-    <div class="notice panel">
-      <b>Important for a supervised student-run pilot</b>
-      <p class="muted">A parent or legal guardian must approve and supervise client communication, any agreement, data handling, and payment. Start with redacted sample data. Never accept passwords, bank logins, payment credentials, or full customer records through a chat message.</p>
-    </div>
-    <div class="actions"><button id="copy-brief">Copy a short introduction</button><a class="button secondary" href="index.html">Back to NichePilot</a></div>
-    <p id="intro-message" hidden>Hi — I’m testing a small spreadsheet-report automation service. If you spend time each week cleaning exports or rebuilding a report, I can inspect a redacted sample and show a tiny example first. A limited pilot starts at ₹999 after scope is agreed: one recurring CSV report, basic validation flags, a summary, and documented steps. No file upload to my server. Any paid work and billing would be supervised by my parent/guardian. Would this be useful for a workflow you already repeat?</p>
+    <p class="muted">Limitations: CSV files only, one header row, and a 5 MB demo file limit. The tool does not connect to your bank, accounting software or store. Review every flagged row before using the result.</p>
+    <h2>Frequently asked questions</h2>
+    <h3>Does the tool upload my file?</h3><p class="muted">No. The browser reads the selected file locally. The tool has no upload endpoint.</p>
+    <h3>Can I use an Excel workbook?</h3><p class="muted">This version accepts CSV files only. In Excel or Google Sheets, export or download the sheet as CSV first.</p>
+    <h3>Does it remove duplicate orders?</h3><p class="muted">No. It flags repeated IDs but preserves every row so you can review them yourself.</p>
+    <h3>Are the totals suitable for accounting or tax filing?</h3><p class="muted">No. This is a basic check of the supplied rows, not accounting, tax or audited financial software. It does not reconcile refunds, taxes, discounts or multiple currencies.</p>
+    <div class="actions"><a class="button secondary" href="index.html">Back to NichePilot</a><button id="copy-brief">Copy tool link</button></div>
   </section>
-  <section class="panel notice"><b>Not a promise of income.</b><p class="muted">This is a demonstration offer, not proof that buyers exist or that every spreadsheet can be automated. The first goal is one small, properly supervised paid pilot with a clear before/after result.</p></section>
+  <section class="panel notice"><b>Check before relying on the output.</b><p class="muted">This tool is intended for a quick first-pass review. It does not infer missing data, decide whether a duplicate is a genuine duplicate transaction, or replace your normal financial checks. Amounts are assumed to be in INR and totals are not suitable for tax or accounting filing.</p></section>
   <footer>Built with browser-native JavaScript. No sign-in, paid API, or server-side file processing. <a href="https://github.com/jairesh-frank/nichepilot">Source repository</a>.</footer>
 </main>
 </body>
