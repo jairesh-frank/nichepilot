@@ -47,5 +47,7 @@ jobs:
             echo "No report changes to commit."
           else
             git commit -m "Refresh NichePilot problem evidence"
-            git push
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
