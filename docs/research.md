@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-05 19:48 UTC
-Collection window: 2026-11-05 through 2026-12-05 UTC (30 days)
-Recent unique discussion threads collected: 113
-Candidate problem threads after filtering: 39
-Filtered out as weak / generic mentions: 74
+Generated: 2026-12-07 11:50 UTC
+Collection window: 2026-11-07 through 2026-12-07 UTC (30 days)
+Recent unique discussion threads collected: 133
+Candidate problem threads after filtering: 47
+Filtered out as weak / generic mentions: 86
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -13,45 +13,66 @@ Filtered out as weak / generic mentions: 74
 |---|---|---:|---:|---:|---:|---|
 | Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Spreadsheet and CSV data cleanup | Data and spreadsheets | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
-| Scheduling and appointment coordination | Personal productivity | 34/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 22/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Personal productivity | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 
 ## Candidate problems to inspect
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
+- **[The software industry was built on a capability gap that no longer exists](https://news.ycombinator.com/item?id=50792441)** — Hacker News comment; 2026-12-07; evidence 6/10
+  - Possible user context: software developer / engineer
+  - Source problem statement: I am a hobbyist programmer and, I mostly script to automate tasks in which I have done hundreds of times manually and I am afraid to make a mistake (yeah yeah automation can automate the mistakes faster), still I tried to explore many edge cases.
+  - Problem signals: repetitive work, reliability
+  - Workaround: manual steps, custom script
+  - Buying evidence: none detected
+  - Excerpt: I am a hobbyist programmer and, I mostly script to automate tasks in which I have done hundreds of times manually and I am afraid to make a mistake (yeah yeah automation can automate the mistakes faster), still I tried to explore many edge cases. I like bash and python and go, in a distant past I used C and VB/MSExcelV
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -78,19 +99,6 @@ Filtered out as weak / generic mentions: 74
   - Workaround: manual steps
   - Buying evidence: none detected
   - Excerpt: This has forever been and will forever be the dumbest anti-IPv6 complaint. How often do you really need to communicate a complete IP address manually, human to human, via voice or handwriting where you can't just copy/paste? I mean REALLY NEED. Not just "I'm too lazy to set up DNS", not some hypothetical nonsense where
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[OpenAI mcpfs: MCP Filesystem Tools](https://news.ycombinator.com/item?id=50776429)** — Hacker News comment; 2026-12-05; evidence 5/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: If there's a repetitive task, with mcpfs, it can emit a script and keep calling the script.
-  - Problem signals: repetitive work
-  - Workaround: custom script
-  - Buying evidence: none detected
-  - Excerpt: Let me first say, I don't know! But trying to intuit out a reply: This feels obscure to us, but making everything act like a normal executable on a system flattens, makes interaction consistent. An LLM already knows how to call executables! It can do that via bash tool or codemode very effectively, or both (scripting f
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -148,6 +156,19 @@ Filtered out as weak / generic mentions: 74
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
 
+- **[Ask HN: AI was supposed to give us time to think, do you have it?](https://news.ycombinator.com/item?id=50792369)** — Hacker News comment; 2026-12-07; evidence 5/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: That kind of shit is a job for a machine, just like when I gave up manual register allocation and stack management when I moved off assembler.
+  - Problem signals: repetitive work
+  - Workaround: manual steps
+  - Buying evidence: none detected
+  - Excerpt: Each to their own. I for one am glad after 30 years of it to finally be rid of the drudgery of coding my designs into annoyingly obtuse formal languages with all their idiosyncracies. After your 6th or 7th language they get all jumbled up. Remind me, is it var? Val? Let? Def? The bare type? An implicit assignment that 
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
 - **[Writing a paper is no longer a signal](https://news.ycombinator.com/item?id=50712275)** — Hacker News comment; 2026-12-01; evidence 5/10
   - Possible user context: student / educator
   - Source problem statement: sometimes if I wanted a fig to appear earlier or later than latex was laying it out I'd manually move it in the text file, but that was just an easy cut/paste.
@@ -155,19 +176,6 @@ Filtered out as weak / generic mentions: 74
   - Workaround: manual steps
   - Buying evidence: none detected
   - Excerpt: honestly, I never worried about this until my papers were ready for final publishing and then it was always fixable with small \vspace insertions around sections or figures to add small amounts of space and that generally fixed it. In worst case scenarios of long block of text without breaks of that sort, could stick v
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[How to detect and remove PolinRider malware from GitHub repositories that are automatically committing malicious changes?](https://stackoverflow.com/questions/80019919/how-to-detect-and-remove-polinrider-malware-from-github-repositories-that-are-au)** — Stack Overflow question; 2026-12-02; evidence 5/10
-  - Possible user context: software developer / engineer
-  - Source problem statement: Suspicious Automatic Git Commits and Pushes The first and most concerning issue is that some of my GitHub repositories appear to be receiving commits and pushed changes that I did not manually create.
-  - Problem signals: repetitive work
-  - Workaround: manual steps
-  - Buying evidence: none detected
-  - Excerpt: Potential PolinRider Malware Infection Across Multiple GitHub Repositories – Unauthorized Commits and Malicious File Modifications I am investigating a potential PolinRider malware infection affecting multiple GitHub repositories, and I am looking for technical guidance on how to completely identify, remove, and preven
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -208,30 +216,57 @@ Filtered out as weak / generic mentions: 74
   - Buying evidence: none detected
   - Excerpt: In my project we have a search endpoint. The search uses query params that we deserialize into an object, so it looks something like: @GetMapping("/search") public ResponseEntity<MySearchResults> doSearch(SearchCriteria criteria) { ... } I now have a case where I will get those same query params as a Map<String, String
 
-### Scheduling and appointment coordination — Personal productivity — Low evidence coverage
+### Unclassified — review manually — Other / needs review — Low evidence coverage
 
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
 
-- **[Google Play Integrity locks out alternative operating systems](https://news.ycombinator.com/item?id=50773467)** — Hacker News comment; 2026-12-05; evidence 4/10
+- **[TikTok turns teenage insecurity into an algorithmic rabbit hole](https://news.ycombinator.com/item?id=50793886)** — Hacker News comment; 2026-12-07; evidence 4/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I've recently encountered several apps that I can't use because they require installation thru the Play store.
+  - Source problem statement: With you on all of it, but I turned off java script, cookies, dom storage, and dissabled showing images.
   - Problem signals: not clear
-  - Workaround: multiple tools
+  - Workaround: custom script
   - Buying evidence: none detected
-  - Excerpt: This bullshittery doesn't just impact alternative operating systems. I've never logged-in to Google Play and "side loaded" (read: installed) all the software on my Android phones myself. I expressly moved to the Android platform a few years ago because I could install and maintain software like I do on a PC. I've recen
+  - Excerpt: With you on all of it, but I turned off java script, cookies, dom storage, and dissabled showing images. When I want to engage a little, I cut and paste a URL into another version of my browser, and for rarely used banking or online shopping, I install/boot another more permissive browser. The result is that while I am
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
 
-- **[CleanYourTV: Remove Ads and Bloat from Android TV and Google TV](https://news.ycombinator.com/item?id=50773729)** — Hacker News comment; 2026-12-05; evidence 4/10
+- **[Anonymous Lean proof of resolution of singularities](https://news.ycombinator.com/item?id=50791793)** — Hacker News comment; 2026-12-07; evidence 4/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I guess you could use the LLM to create the script, but it's still frozen in time.
+  - Source problem statement: As a result, generally speaking only "small" theorems were formalized by hand (small in the sense that the natural language proof was short, and of course I am using "small" in a comparative sense).
   - Problem signals: not clear
-  - Workaround: custom script
+  - Workaround: manual steps
   - Buying evidence: none detected
-  - Excerpt: > behaves the same way each time it is run, The inputs are TV, model, firmware, installed packages and their versions and network. Those not only vary across users, but even on the same TV 5 minutes apart. So "behaves the same way" would be pretty difficult to pull off regardless. It's a trade-off. You either use a pro
+  - Excerpt: Formalising a (natural language) proof without AI assistance takes a really long time. You can see this thread ( https://mathstodon.xyz/@tao/111360218854032278 ) for some rough estimates. As a result, generally speaking only "small" theorems were formalized by hand (small in the sense that the natural language proof wa
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
+- **[Local models are good enough now](https://news.ycombinator.com/item?id=50791699)** — Hacker News comment; 2026-12-07; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: These aren't huge projects in the modern dev world, but if I did them by hand it would take a long time.
+  - Problem signals: not clear
+  - Workaround: manual steps
+  - Buying evidence: none detected
+  - Excerpt: I don't work in graphics or performance in video games, so I can't comment on that. I work on webapps professionally and games for fun. No heavy math work or anything along those lines. However, if you want to give a serious attempt to trying something local, you would be better off avoiding dense models like 27B/31B y
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
+- **[Google cannot index Blogger.com. Bing can. But it is Blogspot's bug](https://news.ycombinator.com/item?id=50792949)** — Hacker News comment; 2026-12-07; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I blame Blogspot that don't even provide a way to disable the evil redirect to the ?m=1 page, especially that we now have responsive themes that can adapt to mobile and desktop.
+  - Problem signals: not clear
+  - Workaround: workaround stated
+  - Buying evidence: none detected
+  - Excerpt: yet they don't Google waits to index the real canonical page, that is always redirecting to the not-canonical page when using the Mobile crawler. I blame Blogspot that don't even provide a way to disable the evil redirect to the ?m=1 page, especially that we now have responsive themes that can adapt to mobile and deskt
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -290,26 +325,26 @@ Filtered out as weak / generic mentions: 74
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[California to require businesses to provide customers with human support](https://news.ycombinator.com/item?id=50772356)** — Hacker News comment; 2026-12-05; evidence 4/10
-  - Possible user context: small-business operator
-  - Source problem statement: I've been locked out of the admin account for one of my Microsoft 365 tenants for 72 hours now because I misconfigured MFA settings, and I've been unable to reach a human being to fix this problem.
-  - Problem signals: reliability, missing solution
+- **[Ask HN: Who is hiring? (December 2026)](https://news.ycombinator.com/item?id=50718427)** — Hacker News comment; 2026-12-01; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: We are looking for a generalist that is comfortable building full-stack products, using AI tooling, and building data analysis/extraction pipelines.
+  - Problem signals: repetitive work, cost friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I've been locked out of the admin account for one of my Microsoft 365 tenants for 72 hours now because I misconfigured MFA settings, and I've been unable to reach a human being to fix this problem. If you call Microsoft's technical support number, the robot asks if you are calling about a home or business user, I say b
+  - Excerpt: Lyra | Full-Time | Applied AI Engineer | Hybrid Remote/SF (US Citizenship Required) | Building the AI that builds satellites. Lyra is building an AI-native platform to solve the problem of mission integration that exists today: a slow, expensive, and manual process of information extraction and design for satellite mis
 
-### Unclassified — review manually — Personal productivity — Low evidence coverage
+### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[My OpenAI Dot made a discovery without me asking](https://news.ycombinator.com/item?id=50773479)** — Hacker News comment; 2026-12-05; evidence 4/10
+- **[Data centers in space don't work](https://news.ycombinator.com/item?id=50789640)** — Hacker News comment; 2026-12-07; evidence 4/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access.
-  - Problem signals: reliability, missing solution
+  - Source problem statement: But I have somewhat reconsidered, the economics of the whole affair aren't as trivially simple as it first looks, and I'd try to back your conclusion with a better researched argument.
+  - Problem signals: reliability, cost friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I was considering giving Dot read-only access to my email but the Connector asks for permission to send emails, I see no way to disable write access. I wasn't even able to add just Google Calendar events. Apple calendar seems even worse, requiring an App Password flow where I don't know if any fine-grained permissions 
+  - Excerpt: > Just so deeply ridiculous. I must confess that was my initial assessment as well. But I have somewhat reconsidered, the economics of the whole affair aren't as trivially simple as it first looks, and I'd try to back your conclusion with a better researched argument. For example: - maintainability: if you manage your 
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -329,19 +364,6 @@ Filtered out as weak / generic mentions: 74
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Ask HN: Who is hiring? (December 2026)](https://news.ycombinator.com/item?id=50718427)** — Hacker News comment; 2026-12-01; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: We are looking for a generalist that is comfortable building full-stack products, using AI tooling, and building data analysis/extraction pipelines.
-  - Problem signals: repetitive work, cost friction
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: Lyra | Full-Time | Applied AI Engineer | Hybrid Remote/SF (US Citizenship Required) | Building the AI that builds satellites. Lyra is building an AI-native platform to solve the problem of mission integration that exists today: a slow, expensive, and manual process of information extraction and design for satellite mis
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
 - **[The New York Times warns photographers not to update Photoshop over AI features](https://news.ycombinator.com/item?id=50652586)** — Hacker News comment; 2026-11-26; evidence 4/10
   - Possible user context: Not clear from the discussion
   - Source problem statement: I can only speak for myself but I know what it's like to create something from scratch and struggle.
@@ -355,13 +377,91 @@ Filtered out as weak / generic mentions: 74
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Disk Utility needs loving care and attention](https://news.ycombinator.com/item?id=50690047)** — Hacker News comment; 2026-11-29; evidence 4/10
+- **[Culinary strategies to manage glycemic response in people with type 2 diabetes](https://news.ycombinator.com/item?id=50793011)** — Hacker News comment; 2026-12-07; evidence 4/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: Here's my short list ("shirt lust" before manual correction) for further bugs: If you open/preview a file from Files, when you close it, Preview now always insists on asking stupid question in a second dialogue WTF?
-  - Problem signals: repetitive work, reliability
+  - Source problem statement: Canned chickpeas are almost universally preferred because of their versatility in recipes and of all the beans I've tried are least likely to cause gastro problems when rinsed.
+  - Problem signals: time waste, workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: Wasn't iOS 27 supposed to be the big fix release? Not only doesn't it fix shit, it introduce new bugs you run into pretty soon. The worst is probably text input that had been broken for a long time, especially if you need to communicate in English without it being your primary language. It now has a faulty state model 
+  - Excerpt: > going cold turkey on anything that had more than 10% carbs has been dramatic in reducing my glucose measurements and now my weight > have moved to an 18:6 fast while I get everything under control Just a heads up that you probably want to add legumes to your diet if you start to feel tired, brain fog, or that very su
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Claude now burns your own tokens preparing bug reports for Anthropic](https://news.ycombinator.com/item?id=50791580)** — Hacker News comment; 2026-12-07; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: This "golem-forward" approach that Anthropic uses creates this really awkward interface where sometimes I slip up and expect Opus to reason like a human being and then it fails to do so because it's not.
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I stopped using Claude when Opus hallucinated and spawned several agents that ran in parallel and burned almost all of my weekly usage in an hour... working on something that I did not ask for. It acknowledged that I didn't ask for it. Said it was sorry for burning through 80% of an Ultra plan in an hour before I caugh
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[NSA weighing restrictions on AI-powered cryptography work](https://news.ycombinator.com/item?id=50794052)** — Hacker News comment; 2026-12-07; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: The AI labs are currently unable to keep a secret.
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: > We cannot allow fear to erase our memories of the freedoms we fought so hard for. I think this is an important debate, and one that somewhat gets mixed up in the first amendment argument. Freedom requires that if I do something there is no significant risk to my life or other people's lives or livelihood. (yes, and n
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://news.ycombinator.com/item?id=50777651)** — Hacker News comment; 2026-12-05; evidence 3/10
+  - Possible user context: small-business operator
+  - Source problem statement: "hey claude, what happens if I setup a new multi-company crypto group but don't issue any statement, but also my company doesn't have great information management so rumours about broken encryption are gonna get out." I also strongly suspect that they were burning billions of tok…
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I do wonder is this now how things are communicated in the age AI and the degraded US state? I _really_ wish that Anthropic openAI and the other AI bros would just fucking grow up, get outside and you know, experience life outside of SV for just a little bit. They have all those tokens at their disposal, most of the wo
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[FreeCAD 26.3 released, moving to three releases a year](https://news.ycombinator.com/item?id=50792339)** — Hacker News comment; 2026-12-07; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I’ve not used AutoCAD in decades but this year I started with FreeCad to get some layout and extruding modelling done and the muscle memory kicked in and for the longest part I was looking for the command bar… frustrated that I couldn’t type polylines and extrusions and chamfers……
+  - Problem signals: workflow friction
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I’ve not used AutoCAD in decades but this year I started with FreeCad to get some layout and extruding modelling done and the muscle memory kicked in and for the longest part I was looking for the command bar… frustrated that I couldn’t type polylines and extrusions and chamfers… I was fighting the system, a couple You
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Build a 100% Local Family Medical Companion on Mac with Google MedGemma 2](https://news.ycombinator.com/item?id=50793699)** — Hacker News comment; 2026-12-07; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: There is line to draw between common sense and over diagnosis, and I am afraid the Dutch society draws it too far towards “gatekeeping our health system is more important than preventing _some_ people from becoming sick and needing expensive treatments in the first place”.
+  - Problem signals: cost friction
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: Life is almost never binary. It is multi-dimensional. IMO, Doing Chest X-rays regularly as a healthy person is stupid, and qualifies as over diagnosis. Doing bloodwork once a year, and keeping track of glucose levels, Vitamin-D, K, Iron levels, and general cardio health indicators, renal health indicators and using the
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **["ARR" Stands for "Fraud"](https://news.ycombinator.com/item?id=50790115)** — Hacker News comment; 2026-12-07; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: There's no way any VC is going to put $500-750k into something." My response was, why not?
+  - Problem signals: missing solution
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: To me, what's to blame is the sad and inexplicable underlying VC ethos that investing for some massive theoretical payday outweighs investing in something that actually runs in the black. I understand the method or goal is to harvest all your gains from one in 50 investments or whatever, but that mentality is so far fr
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -376,70 +476,44 @@ Filtered out as weak / generic mentions: 74
   - Buying evidence: none detected
   - Excerpt: You can use them to more or less amplify existing skills or knowledge. A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had. I asked the LLM to make a utility to pull the available generic message ids in the databas
 
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://news.ycombinator.com/item?id=50776355)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I'll try a really simplified 'mechanical' analogy for this which I think is a way for people to think about it.
-  - Problem signals: time waste
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: I'll try a really simplified 'mechanical' analogy for this which I think is a way for people to think about it. Imagine I, a 19th century Mechanical Engineer for a bank vault, made a type of combination safe lock where you had to provide three 2-digit numbers in the typical spin right-left-right again sequence to unloc
-
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[FreeHand](https://news.ycombinator.com/item?id=50773317)** — Hacker News comment; 2026-12-05; evidence 3/10
+- **[New AI Governance Platform](https://news.ycombinator.com/item?id=50789233)** — Hacker News comment; 2026-12-07; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions.
-  - Problem signals: workflow friction
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: It’s always frustrating to me how I cannot try all of these alternative harnesses, because Anthropic locks me into theirs with the subscriptions. I cannot even fathom paying for my usage in API prices, so that’s out of the question. It also means, though, I can never try tools like these…
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Ask HN: Is anyone else sick of the relentless push for passkeys?](https://news.ycombinator.com/item?id=50776710)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: If they somehow close your account (there are multiple reports online of this happening with Google accounts with no way to reach out to human support) your passkeys are gone.
+  - Source problem statement: Originally the platform began as a fork to Opencode, but we soon realised we would need something a lot more bespoke and heavily customised to suit the needs of the industry.
   - Problem signals: missing solution
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: Thank you for the reference. I understand that. I know at a high level how passkeys work, but I'm still skeptical because there's still a huge concern of lock-in, because AFAIK there's no standardization around import/export. Not only that but most people, if not careful, are at the mercy of the biggest players (becaus
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[The Demise of Deno](https://news.ycombinator.com/item?id=50776282)** — Hacker News comment; 2026-12-05; evidence 3/10
-  - Possible user context: software developer / engineer
-  - Source problem statement: I've been thinking about this a lot lately - our entire concept of "best practices" was optimized for a different era.
-  - Problem signals: repetitive work
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: I've been thinking about this a lot lately - our entire concept of "best practices" was optimized for a different era. Dare I say over-optimized for developer experience at the expense of operational excellence. But that doesn't mean we throw it all away. LLMs still need robust tools that perform reliably. They just do
+  - Excerpt: Hi All, I would like to introduce you to a new product we have been developing for some time. Ellmgate started with a problem every security engineer knows, AI agents with access to system tools turning up in the workplace without approval with access to internal documents, systems, code and potentially credentials wit
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[I just heard from a reliable source that ECC P-256 was broken](https://news.ycombinator.com/item?id=50773572)** — Hacker News comment; 2026-12-05; evidence 3/10
+- **[US home prices: record highs in dollars, but not after inflation](https://news.ycombinator.com/item?id=50790270)** — Hacker News comment; 2026-12-07; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: If we're particularly unlucky someone genuinely irresponsible gets it and there are direct terrorist attacks that cost lives (think of the Crowdstrike incident, but with damage that extends for days or weeks).
-  - Problem signals: reliability
+  - Source problem statement: > I don't know why people can't seem to understand that for a landlord rent must exceed the cost of a servicing a mortgage.
+  - Problem signals: cost friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: The cost is that it narrows the search space considerably for an attacker. This isn't exactly the same thing, but the time between a security patch being released and someone reverse engineering the flaw to exploit it has fallen from weeks, to days, to hours, and now minutes in the last few years. If we reveal too much
+  - Excerpt: > I don't know why people can't seem to understand that for a landlord rent must exceed the cost of a servicing a mortgage. That's a common misconception. It makes intuitive sense, and it's true in places where housing is not particularly expensive. But the link breaks down in most desirable areas. Market rents still f
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Google Play Integrity locks out alternative operating systems](https://news.ycombinator.com/item?id=50779569)** — Hacker News comment; 2026-12-06; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: TL;DR: We should expect government (and others) to have digital systems that work well, and to not need to use paper as a path of last resort.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: You're writing as if you're disagreeing with me, but I'm not sure you are. Or maybe I'm just misreading your tone. Reducing the capacity of the customer service phone line without picking up the slack elsewhere is obviously a bad thing, since customer needs aren't being fulfilled in that case. I'm not talking about not
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -493,31 +567,57 @@ Filtered out as weak / generic mentions: 74
   - Buying evidence: none detected
   - Excerpt: I am so with you, but it feels like a perverse emperor’s new clothes situation: if you don’t wax poetic about how you don’t even code anymore, run 10 Agents in parallel on different worktrees, and put out 100s of thousands of lines of code, you aren’t getting hired. When I write code and no one’s looking, I mostly writ
 
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[OpenAI trails internal targets in year-end push to increase revenue](https://news.ycombinator.com/item?id=50788571)** — Hacker News comment; 2026-12-06; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I tried OpenAI ads and the clicks were as expensive as my Facebook campaigns but the traffic was really low quality.
+  - Problem signals: cost friction
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I tried OpenAI ads and the clicks were as expensive as my Facebook campaigns but the traffic was really low quality. High bounce rates, when the average user referred from a normal ChatGPT conversation will be on our site for over 2.5 minutes. I have to say, only $8m ad revenue on Black Friday isn't great for a platfor
+
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Ask HN: Do you find LLMs inefficient for non-coding work?](https://news.ycombinator.com/item?id=50770994)** — Hacker News comment; 2026-12-05; evidence 3/10
+- **[The need for at least a third mobile OS option](https://news.ycombinator.com/item?id=50785413)** — Hacker News comment; 2026-12-06; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: My non coding use cases are fairly different than yours, but yeah I find their "intuition" and harness guidance heavily skewed towards manipulating code or files.
-  - Problem signals: workflow friction
+  - Source problem statement: As far as I can tell, the best we did was Debian and Wikipedia, and Debian is too insular, while Wikipedia is just bad and vulnerable to any attack.
+  - Problem signals: repetitive work
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: Yes! My non coding use cases are fairly different than yours, but yeah I find their "intuition" and harness guidance heavily skewed towards manipulating code or files. It is kind of frustrating when you know some task should not be so hard to the agent you're using just an hour ago for something else, but it's starting
+  - Excerpt: I have no idea what you're trying to say here. The purpose of contributing to a community is that everyone doesn't have to work on solutions for themselves, vibe-coded or not. Wedging anti-AI sentiment into this is a non-sequitur. I don't want to vibe-code my own expansive-ass, unmaintainable solution; tokens are the s
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Avoiding embarrassment is getting expensive](https://news.ycombinator.com/item?id=50763599)** — Hacker News comment; 2026-12-04; evidence 3/10
+- **[I just heard from a reliable source that ECC P-256 was broken](https://news.ycombinator.com/item?id=50774269)** — Hacker News comment; 2026-12-05; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I bet you couldn't do either job.
-  - Problem signals: cost friction
+  - Source problem statement: I don't know how many of those people Trump has managed to drive away.
+  - Problem signals: reliability
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I bet you couldn't do either job. Try to setup a congregation and have people show up every week for services. And try to work the bureaucracy of PCUSA or Catholic church or whatever denomination you like. And then get volunteers or others to help you in managing the church, etc, etc. Or try sales. Know that you only e
+  - Excerpt: > Have you ever heard of the calculus of lives? Yes, it's a very popular phrase among people who like to feel cool and important and like they're living in the movies. They don't do a lot of actual "calculus", though. I spent a whole lot of time in my professional career arguing with people who thought they were being 
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[transformers, pytorch: fine-tuning some LLMs (~12B parameters) on GPU causes nan grads](https://stackoverflow.com/questions/80020584/transformers-pytorch-fine-tuning-some-llms-12b-parameters-on-gpu-causes-nan)** — Stack Overflow question; 2026-12-06; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: Most of the advice I've found about this elsewhere assumes that nans come in when updating the weights because the grads are too large/too small, or that it has to do with using float16 precision.
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I’m trying to fine-tune some LLMs that have around 12B parameters or so, but I’m running into an issue where fine-tuning them on sometimes even a single example produces nan grads on GPU (the GPU I have access to is an Nvidia B200, in case that might be relevant). I’ve been able to find a MWE that shows this and is rep
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -531,6 +631,19 @@ Filtered out as weak / generic mentions: 74
   - Workaround: not identified
   - Buying evidence: none detected
   - Excerpt: I'm on IBM i (DB2 for i) and need to deploy a schema change that adds one new field to a physical file/table. The table has about 200 million records in each library, and the same change must be applied to about 150 libraries in a single 5-hour deployment window. Current approach Copy the data to a backup file (CPYF). 
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[ImGui - detecting whether the user moved a GUI?](https://stackoverflow.com/questions/80019356/imgui-detecting-whether-the-user-moved-a-gui)** — Stack Overflow question; 2026-11-29; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: That doesn't work because the program may resize/reposition the GUI itself when the entire top-level window is resized, so that way (to my knowledge) there is no distinction between the program and the user moving the GUI.
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I've been working on a tool that uses ImGui and GLFW. The app is programmed in C++. I have a menu GUI that is centered in the window with 60% of the size of the window and then made into a square with this code: ImVec2 win_size = this->get_parent()->win_size; origamite::asset_manager * am = this->get_parent()->get_pare
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -564,8 +677,8 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 245 recent records across 99 threads; 8 successful queries
-- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 298
+- Hacker News: 233 recent records across 119 threads; 8 successful queries
+- Stack Overflow: 14 recent records across 14 threads; 4 successful queries; API quota remaining: 296
 
 No source-fetch errors were recorded.
 
@@ -597,14 +710,9 @@ No source-fetch errors were recorded.
 
 Limited public GitHub matches for specific problem families. This is not a complete competitor search. Stars are not users, customers, product quality, or revenue.
 
-Families searched: 2 · Successful searches: 2 · Matches: 0
+Families searched: 1 · Successful searches: 1 · Matches: 0
 
 ### Spreadsheet and CSV data cleanup
-
-No relevant repository returned by this limited search.
-
-
-### Scheduling and appointment coordination
 
 No relevant repository returned by this limited search.
 
