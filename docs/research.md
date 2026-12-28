@@ -1,9 +1,9 @@
 # NichePilot — Problem Evidence Report
-Generated: 2026-12-21 09:17 UTC
-Collection window: 2026-11-21 through 2026-12-21 UTC (30 days)
-Recent unique discussion threads collected: 127
-Candidate problem threads after filtering: 47
-Filtered out as weak / generic mentions: 80
+Generated: 2026-12-28 10:01 UTC
+Collection window: 2026-11-28 through 2026-12-28 UTC (30 days)
+Recent unique discussion threads collected: 125
+Candidate problem threads after filtering: 44
+Filtered out as weak / generic mentions: 81
 
 > This is a free, rule-based screening tool. It does not prove demand, willingness to pay, market size, or income. A research-priority index only helps decide which discussions deserve human inspection.
 
@@ -11,34 +11,30 @@ Filtered out as weak / generic mentions: 80
 
 | Specific problem family | Broad area | Priority index | Candidate threads | Source accounts | Source platforms | Evidence coverage |
 |---|---|---:|---:|---:|---:|---|
-| Manual data transfer between tools | Developer workflows | 41/100 | 2 | 2 | 1 | Low |
+| Manual data transfer between tools | Developer workflows | 44/100 | 3 | 3 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Education and learning | 40/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 40/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
-| Spreadsheet and CSV data cleanup | Data and spreadsheets | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 37/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 37/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 34/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 34/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 30/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 19/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 19/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Personal productivity | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
 | Developer build and dependency failures | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
@@ -46,12 +42,12 @@ Filtered out as weak / generic mentions: 80
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
-| Invoice creation and payment follow-up | Small-business operations | 16/100 | 1 | 1 | 1 | Low |
-| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
-| Debugging and error diagnosis | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Other / needs review | 16/100 | 1 | 1 | 1 | Low |
+| Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
 | Unclassified — review manually | Developer workflows | 16/100 | 1 | 1 | 1 | Low |
@@ -62,8 +58,15 @@ Filtered out as weak / generic mentions: 80
 
 ### Manual data transfer between tools — Developer workflows — Low evidence coverage
 
-- Distinct discussion threads: 2; named workarounds: 2; explicit buying signals: 0
+- Distinct discussion threads: 3; named workarounds: 3; explicit buying signals: 0
 
+- **[Ask HN: What is with the whole stop reading code posts?](https://news.ycombinator.com/item?id=51065732)** — Hacker News comment; 2026-12-26; evidence 5/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: copy-paste/duplicate code detection can catch instances of AI duplicating code.
+  - Problem signals: repetitive work
+  - Workaround: manual steps
+  - Buying evidence: none detected
+  - Excerpt: At work, I've actually focused on improving my ability to read and understand code, and give brutal, detailed code reviews; to my own agent-generated code first, but also coworkers'. But this is only temporary. I want to use the agents to go faster and write higher quality software. Manual review just doesn't scale. Th
 - **[Gemini Transcribe 1](https://news.ycombinator.com/item?id=50850311)** — Hacker News comment; 2026-12-11; evidence 5/10
   - Possible user context: Not clear from the discussion
   - Source problem statement: I just tried it and it works but I don't get the use case when I manually have to copy paste the results to the destination.
@@ -84,13 +87,13 @@ Filtered out as weak / generic mentions: 80
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
 
-- **[The software industry was built on a capability gap that no longer exists](https://news.ycombinator.com/item?id=50792441)** — Hacker News comment; 2026-12-07; evidence 6/10
-  - Possible user context: software developer / engineer
-  - Source problem statement: I am a hobbyist programmer and, I mostly script to automate tasks in which I have done hundreds of times manually and I am afraid to make a mistake (yeah yeah automation can automate the mistakes faster), still I tried to explore many edge cases.
+- **[Embrace the suck](https://news.ycombinator.com/item?id=51072614)** — Hacker News comment; 2026-12-27; evidence 6/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: tried true software factory, nay it's broken for now, does not work well and costs my kidney truly.
   - Problem signals: repetitive work, reliability
-  - Workaround: manual steps, custom script
+  - Workaround: manual steps
   - Buying evidence: none detected
-  - Excerpt: I am a hobbyist programmer and, I mostly script to automate tasks in which I have done hundreds of times manually and I am afraid to make a mistake (yeah yeah automation can automate the mistakes faster), still I tried to explore many edge cases. I like bash and python and go, in a distant past I used C and VB/MSExcelV
+  - Excerpt: funny enough, i have several projects right now that i have to manage and work on, and on the production one I do not touch code myself anymore, and instead i ask agents what is currently done and how and steer them towards what has to be done. tried true software factory, nay it's broken for now, does not work well an
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -105,6 +108,19 @@ Filtered out as weak / generic mentions: 80
   - Buying evidence: none detected
   - Excerpt: I previously found a solution for executing composite IN queries with Postgres.js, as discussed in How can I use a composite IN query with Postgres.js? The following approach worked correctly in earlier versions: const pairs = [ [1, 2], [2, 3] ]; const result = await sql` SELECT * FROM my_table WHERE (col1, col2) IN ${
 
+### Unclassified — review manually — Education and learning — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+
+- **[How can I acquire my first paying customers for a school ERP SaaS product in India?](https://stackoverflow.com/questions/80024953/how-can-i-acquire-my-first-paying-customers-for-a-school-erp-saas-product-in-ind)** — Stack Overflow question; 2026-12-28; evidence 6/10
+  - Possible user context: student / educator
+  - Source problem statement: How can we convince school administrators to try a new ERP when they already use another system or manage everything manually?
+  - Problem signals: repetitive work, workflow friction
+  - Workaround: manual steps, email / messaging
+  - Buying evidence: none detected
+  - Excerpt: I'm building Velyx ( https://velyx.in ), a school and coaching institute management SaaS platform in India. Our software provides student management, attendance tracking, fee collection, academic management, parent communication through WhatsApp, examinations, and other administrative tools. The problem: We have develo
+
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -117,19 +133,6 @@ Filtered out as weak / generic mentions: 80
   - Workaround: manual steps
   - Buying evidence: none detected
   - Excerpt: Suppose you are developing a relatively small package containing extra features that are not always needed and that require a lot of dependencies. For example, consider the following project structure: mypackage/ package.json src/ core.ts app.ts buildweb.ts Users who install mypackage into their host project may only w
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[EY study finds AI value is lost where work hasn’t been redesigned](https://news.ycombinator.com/item?id=50987872)** — Hacker News comment; 2026-12-21; evidence 5/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: That AI is not there yet, you have to manually verify correctness, it makes mistakes some times.
-  - Problem signals: repetitive work
-  - Workaround: manual steps
-  - Buying evidence: none detected
-  - Excerpt: A rude awakening is coming in other fields. They are saying what I was saying one year ago about programming. That AI is not there yet, you have to manually verify correctness, it makes mistakes some times. Turns out AI now writes better code than anyone I know, it's fast, basically free and delivery is basically limit
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -170,31 +173,6 @@ Filtered out as weak / generic mentions: 80
   - Buying evidence: none detected
   - Excerpt: The big thing for me is trying to slow down as much as I can outside of work to give my brain a chance to recover. I, too, am excited with the great results I can get out of AI, but there's a still a fair amount of friction in the process. I have to push the models and push back against some of their tendencies to get 
 
-### Spreadsheet and CSV data cleanup — Data and spreadsheets — Low evidence coverage
-
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[The spectrum between coding and vibe coding](https://news.ycombinator.com/item?id=50773946)** — Hacker News comment; 2026-12-05; evidence 5/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: Claude Opus, I run it in manual, reviewing every line.
-  - Problem signals: repetitive work
-  - Workaround: spreadsheet
-  - Buying evidence: none detected
-  - Excerpt: I code with LLM for the past 6 months, but never on "auto" mode. Claude Opus, I run it in manual, reviewing every line. In my case this is a large codebase and complex architecture (C/C++). If it is running completely on automate it starts adding code in the areas I didn't want. Often, the techniques it proposes to sol
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[NixOS 26.11](https://news.ycombinator.com/item?id=50767422)** — Hacker News comment; 2026-12-04; evidence 5/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I delete these things manually.
-  - Problem signals: repetitive work
-  - Workaround: manual steps, custom script
-  - Buying evidence: none detected
-  - Excerpt: > Can be more confident in rollbacks. in my experience with scripts like this is its very difficult to be sure that things have been cleaned up correctly when they are disabled or removed. Yep, sometimes I change something around like a symlink name or maybe I decide to no longer use a tool so I delete it from my dotfi
-
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
@@ -234,44 +212,31 @@ Filtered out as weak / generic mentions: 80
   - Buying evidence: none detected
   - Excerpt: Database DDL SQL scripts common challenges are: placing CREATE / ALTER DDL scripts in a correct order across a single or multiple SQL scripts writing rerunable scripts (using constructs CREATE IF NOT EXISTS / CREATE OR REPLACE / DROP IF EXISTS / ALTER etc.) maintaining multiple rerunable or one-time change scripts (imp
 
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
-
-- **[Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography](https://news.ycombinator.com/item?id=50987824)** — Hacker News comment; 2026-12-21; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I could probably cook up some story about a biological weapon, or a hack into an early warning system that leads to nuclear war, but once again, I would be writing a Hollywood movie script and I don't think its worth being worried about.
-  - Problem signals: not clear
-  - Workaround: custom script
-  - Buying evidence: none detected
-  - Excerpt: I do not think there is a single system an llm can influence that could lead to an disastrous existential event. We have an obsession with eschatological endings , humans want to fantasize about the world ending, its a long past time of ours. We want to make our deaths a group activity because the idea of dying alone i
-
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 1; explicit buying signals: 0
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Please Advice - Which Azure certification would make sense for my experience?](https://stackoverflow.com/questions/80021211/please-advice-which-azure-certification-would-make-sense-for-my-experience)** — Stack Overflow question; 2026-12-09; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I have 6+ years of experience in digital solutions, data analytics and data science, with recent hands-on experience in automating workflows using Copilot Studio, Power Automate and Azure AI Foundry.
-  - Problem signals: not clear
-  - Workaround: automation glue
+- **[Dither is a programming language for creative coding](https://news.ycombinator.com/item?id=51076837)** — Hacker News comment; 2026-12-27; evidence 5/10
+  - Possible user context: software developer / engineer
+  - Source problem statement: But AI is the ultimate no-code tool, and yet we still don't see non-coders — people without the engineering mindset — creating useful software with it.
+  - Problem signals: workflow friction, reliability
+  - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I'm trying to decide which Azure certification to pursue next and could use some advice. I have 6+ years of experience in digital solutions, data analytics and data science, with recent hands-on experience in automating workflows using Copilot Studio, Power Automate and Azure AI Foundry. I've also worked with Python, S
+  - Excerpt: Even before AI, it was possible to imagine a software engineer delegating everything that's not specifically "engineering", including programming . A manager above you, programmers below you, the only thing left to do is whatever "engineering" is. So what is it? Another way to think of this is that for decades now we'v
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Show HN: A low-cost Frame.io replacement, pay-by-use (and the Future of SaaS)](https://news.ycombinator.com/item?id=50984694)** — Hacker News comment; 2026-12-21; evidence 4/10
-  - Possible user context: software developer / engineer
-  - Source problem statement: If you are really looking for pricing reform, I don't think iterating on a broken model is going to do it.
-  - Problem signals: workflow friction, reliability
+- **[Rust's LLM policy doesn't work](https://news.ycombinator.com/item?id=51075653)** — Hacker News comment; 2026-12-27; evidence 4/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: Instead of leaning on code review as a manual, legacy crutch that must never change, we should challenge ourselves to bring the review process up to speed with everything else.
+  - Problem signals: repetitive work, reliability
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: somid3: I've never heard of Frame.io, but I like the idea of collaborative brainstorming. I too struggle with how to price things. I'm almost 50 years old. I come from a time when email addresses weren't even a thing, and phones hung on walls. You called people after 6pm (so you didn't interrupt dinner) or after 7pm if
+  - Excerpt: The actual policy: https://forge.rust-lang.org/policies/llm-usage.html > Banned Items > “Mass-spamming” drive-by PRs. If you open dozens of PRs to dozens of repos in a single week, it suggests that you’re not putting time and care into each PR. This is the case even if the bug fix is correct. > What counts as drive-by 
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -291,156 +256,143 @@ Filtered out as weak / generic mentions: 80
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Former employees say OpenAI and Anthropic prioritized winning over safety](https://news.ycombinator.com/item?id=50965324)** — Hacker News comment; 2026-12-19; evidence 4/10
+- **[Koma: OSS, agent-first, minimalist photo editing on Mac](https://news.ycombinator.com/item?id=51070173)** — Hacker News comment; 2026-12-27; evidence 4/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: All paid from public insurance money, premiums for everybody keep rising every year, in my 15 year stay here they went up cca 3x for same coverage.
-  - Problem signals: reliability, cost friction
+  - Source problem statement: i have this annoying problem: i like taking pictures with my fujifilm, but im very lazy about editing and in particular cropping (its a fixed lens) in the past i'd use lightroom but it's soo slow and tedious, and does too much so i built Koma: it fits my workflow perfectly, it's …
+  - Problem signals: repetitive work, workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: Any adult expected anything else? They are humans like everybody else, greed and fuck-the-rest is still part of their persona. Similar example - doctors going through multi-year training post school, getting 'broken in' into the system. Rather little pay here in Switzerland compared to good corporate jobs, and a LOT of
+  - Excerpt: i have this annoying problem: i like taking pictures with my fujifilm, but im very lazy about editing and in particular cropping (its a fixed lens) in the past i'd use lightroom but it's soo slow and tedious, and does too much so i built Koma: it fits my workflow perfectly, it's super fast and it's agent first (i use i
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[British tax agency was hacked and never told 8.5M people their data was stolen](https://news.ycombinator.com/item?id=50957822)** — Hacker News comment; 2026-12-18; evidence 4/10
+- **[I'm Exhausted](https://news.ycombinator.com/item?id=51084642)** — Hacker News comment; 2026-12-28; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I've been in companies where it's an art of manipulation to say "Work needs to be done by this time or you get PIP'd/lose bonus" without saying the latter.
-  - Problem signals: workflow friction, cost friction
+  - Source problem statement: Been this way since the start of 2020 when the pandemic started which had coincided with an amicalbe but painful break up (there was hope – didn't see the pandemic coming – I think no one did).
+  - Problem signals: workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I've been in companies where it's an art of manipulation to say "Work needs to be done by this time or you get PIP'd/lose bonus" without saying the latter. There's also widespread culture of "good enough". If you don't do do it, someone else will. Who's really at fault here? The executives who don't know anything about
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Disk Utility needs loving care and attention](https://news.ycombinator.com/item?id=50690047)** — Hacker News comment; 2026-11-29; evidence 4/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: Here's my short list ("shirt lust" before manual correction) for further bugs: If you open/preview a file from Files, when you close it, Preview now always insists on asking stupid question in a second dialogue WTF?
-  - Problem signals: repetitive work, reliability
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: Wasn't iOS 27 supposed to be the big fix release? Not only doesn't it fix shit, it introduce new bugs you run into pretty soon. The worst is probably text input that had been broken for a long time, especially if you need to communicate in English without it being your primary language. It now has a faulty state model 
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Goodbye, Anthropic](https://news.ycombinator.com/item?id=50987754)** — Hacker News comment; 2026-12-21; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I understand why you would want them to, but I fail to see why you would expect them to.
-  - Problem signals: reliability
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: I understand why you would want them to, but I fail to see why you would expect them to. They're primarily beholden to the interests of their shareholders and secondarily to profitability. Ethics are an externality. Even the legal system only factors into the cost-benefit analysis. Individual people may have motivation
+  - Excerpt: I am also very tired. Been this way since the start of 2020 when the pandemic started which had coincided with an amicalbe but painful break up (there was hope – didn't see the pandemic coming – I think no one did). Kind of never caught a break. Then lost the job around three years ago (it was before LLMs had arrived a
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Multiple Bangladeshi banks suspend digital services to address cyberattack risks](https://news.ycombinator.com/item?id=50987387)** — Hacker News comment; 2026-12-21; evidence 3/10
+- **[Ask HN: What are you building in your Christmas holidays?](https://news.ycombinator.com/item?id=51083004)** — Hacker News comment; 2026-12-28; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: > the GP you had originally replied to was speaking about the genie being out of the bottle And I replied with evidence that when a powerful enough genie is out it's regulated into oblivion.
+  - Source problem statement: My process has been to eliminate every manual step that I have in my workflow and replace that with an agent-first app wherever one was not available.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I'm working on several projects: https://rageclick.dev - Give feedback to your agent by rageclicking on your production app. I built it for myself initially but it has dramatically increased my productivity, much faster iteration speed even than something like skydive. So I made it a full app that anybody can use. http
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Tell HN: Everyone is building something and no one is using anything](https://news.ycombinator.com/item?id=51084381)** — Hacker News comment; 2026-12-28; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: But I have no way to search for all relevant details on a given topic for the past 5 years if the information is stored on paper.
   - Problem signals: missing solution
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: > the GP you had originally replied to was speaking about the genie being out of the bottle And I replied with evidence that when a powerful enough genie is out it's regulated into oblivion. If you believe that LLMs are the same as all those harmful things when it comes to making them stronger but magically different i
+  - Excerpt: > I use a paper notebook which always works and never distracts me with notifications when I want to use it, and is, it turns out, very good for archiving (I've lost more digital data than I've lost words on paper over the course of my life). We are built differently and have different set of skills. I do use paper not
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Cloudflare blocks users who try to avoid being fingerprinted](https://news.ycombinator.com/item?id=50985158)** — Hacker News comment; 2026-12-21; evidence 3/10
+- **[Time for Anthropic to Build the Tower](https://news.ycombinator.com/item?id=51084051)** — Hacker News comment; 2026-12-28; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: And to echo the OP's idea, we can indeed use HTTPS as substrate for new protocols, but the new protocol traffic needs to be undetectable (or at least very difficult and expensive to detect) for existing infrastructure operators, or they'll block it.
-  - Problem signals: cost friction
+  - Source problem statement: If San Francisco struggles financially (we could see that with Detroit when the car industry collapsed) then you need to look at the reasons, of course.
+  - Problem signals: workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I agree we should make the existing Internet better, but I also want new Internet-like networks. They're inevitable anyway because network structure is downstream of hardware production mode, which is currently branching (explained here: https://news.ycombinator.com/item?id=49690354 ). Those new networks will exist in 
+  - Excerpt: > Despite the unbelievable wealth of its residents, San Francisco is in pretty desperate straits right now. The city completed only 530 homes this year and is facing a $300 million budget deficit. This reminds me of Louis Rossmann when he explained why he moved away from New York, as New York keeps on milking the resid
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Hacks went exponential in 2026 – CVEs hit a 32x pace](https://news.ycombinator.com/item?id=50987491)** — Hacker News comment; 2026-12-21; evidence 3/10
+- **[M4 Max on Linux: up to 2.8× the battery life](https://news.ycombinator.com/item?id=51082034)** — Hacker News comment; 2026-12-28; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I disagree with this for three reasons: - the incessant safeguards increasingly preventing models from security testing their own code doesn't per se mean the code they write is unsafe or less safe than human authored code - in most cases the denial comes from (cheaper) classifie…
+  - Source problem statement: Some software you use doesn't work under WSL?
   - Problem signals: reliability
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I disagree with this for three reasons: - the incessant safeguards increasingly preventing models from security testing their own code doesn't per se mean the code they write is unsafe or less safe than human authored code - in most cases the denial comes from (cheaper) classifiers monitoring the CoT, rather than the m
+  - Excerpt: That's my experience. I do light development at home and ran into issues like.. Want to attach a USB device? great now I'm distracted for 10 minutes figuring out how to do that. Interacting with the windows filesystem? Great now I have sqlite DB issues because surprise wsl doesn't properly handle file locking. (Or, may
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[OpenAI halts AI experiment after agents begin pursuing own goals](https://news.ycombinator.com/item?id=50987480)** — Hacker News comment; 2026-12-21; evidence 3/10
+- **[Pulling up the ladder, locking down the future](https://news.ycombinator.com/item?id=51079030)** — Hacker News comment; 2026-12-27; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I keep a loaded gun next to my keyboard with a round in the chamber and the safety off in case a reasoning trace makes it looks like a model is about to do the wrong thing.
-  - Problem signals: cost friction
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: What are these employees doing after kicking these (presumably hugely expensive) runs off? I keep a loaded gun next to my keyboard with a round in the chamber and the safety off in case a reasoning trace makes it looks like a model is about to do the wrong thing. Can't make the news cycle if you're negligent, I suppose
-
-### Unclassified — review manually — Personal productivity — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[ADHD Simulator](https://news.ycombinator.com/item?id=50984095)** — Hacker News comment; 2026-12-21; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I don't have annoying thoughts about "maybe it is done soon".
+  - Source problem statement: Real growth should be measured by how much things change at the top of the power structure, not by how much poor people struggle with the law.
   - Problem signals: workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: From my psychiatrist, the meds are not very tolerance forming in a chemical sense but absolutely are mentally. You get used to the new normal. So changing meds does nothing since it's the same effect, same mindset. Personally I had a small rebound after a week off for surgery, but it resettled quicker than the first ti
+  - Excerpt: I strongly disagree. Real growth should be measured by how much things change at the top of the power structure, not by how much poor people struggle with the law. I feel like the author of the blog totally misses the fact that in actual liberal democracies, you do not need to do crime to change things. If you feel lik
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code](https://news.ycombinator.com/item?id=50981972)** — Hacker News comment; 2026-12-20; evidence 3/10
+- **[Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals](https://news.ycombinator.com/item?id=51065738)** — Hacker News comment; 2026-12-26; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I only gave a rough summary here of the parts of my ideas that I thought were salient for illustrating that I wasn't a corporatist stooge.
-  - Problem signals: time waste
+  - Source problem statement: Even though I had an incredibly complex and manual cryptographic pairing process, sessions couldn't be reused and so on, Claude really did not want to work on it.
+  - Problem signals: repetitive work
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I'm not sure if you'll see this since the front page moves fast, but just in case you check threads... Laws against slavery were passed many times and in many places. It still exists today. Mechanical innovations brought down some forms of slavery in some places at certain points in time, but they certainly weren't res
+  - Excerpt: I encountered a similar thing. I was working on an MCP server. to allow the model to connect to a remote device and read/write files and execute commands. Even though I had an incredibly complex and manual cryptographic pairing process, sessions couldn't be reused and so on, Claude really did not want to work on it. I 
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[End of an Era](https://news.ycombinator.com/item?id=51059838)** — Hacker News comment; 2026-12-26; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I thoroughly enjoy the process of manual coding but its only possible because I'm retired and don’t have to do it for as living.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: I've gone the other direction this year. I'm retired and still enjoy coding. I've written hundreds of lines of C++ to control my model trains without any AI assistance of any kind. I thoroughly enjoy the process of manual coding but its only possible because I'm retired and don’t have to do it for as living.
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Abandonment of safe medical advice by LLMs under patient resistance](https://news.ycombinator.com/item?id=51059787)** — Hacker News comment; 2026-12-26; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: Still thanks to the AI push everyone is going through I deal with LLMs in more than enough areas I can verify on my own to have much less trust in them.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: It is more like "having a friend that's still in medical school" or rather someone that can speak with the sounds of accuracy and a degree of confidence beyond your own. It's just that you are getting them from someone who hasn't been acredited to the level they speak at. You're doing the right thing getting everything
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Show HN: Vespin – a Slack style workspace for coding agents](https://news.ycombinator.com/item?id=50980088)** — Hacker News comment; 2026-12-20; evidence 3/10
+- **[The way Claude Code creator uses it today](https://news.ycombinator.com/item?id=51035389)** — Hacker News comment; 2026-12-24; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: some examples of annoying differences: - events are streamed with different shapes, so we have to normalize them into one transcript - permissions and approvals work differently, but seems like pretty much all of our users run on full access anyway - resuming a session after sand…
-  - Problem signals: workflow friction
+  - Source problem statement: And while this way of working promoted here could be something where we end up with in the end, I find it utterly baffling to see the wastefulness of this process.
+  - Problem signals: repetitive work
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: that's awesome - would love to hear more about what you're using and what the limitations are for us, we wanted more control over the agents so it made more sense for us to run the agents ourselves with the Agent SDKs rather than hooking in as a Channels MCP. this also lets us offer a consistent experience/flow across 
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Ask HN: Future of AI?](https://news.ycombinator.com/item?id=50982511)** — Hacker News comment; 2026-12-20; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: I could have either signed up for expensive festival management software (Evently), or spent a lot of time building something cheap on a Jotform plan (what I did) that's customized to me but still a nightmarish morass of little settings that can be wrong the next time I do an eve…
-  - Problem signals: cost friction
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: Disagree. The problem with all SaaS is that to make money they have to build it for a wide range of use cases or charge a lot, or sometimes both. Which means its either not the product you want for what you do/how you do it, or it costs enough that the value of your time can be non-zero and still worth it. In my case, 
+  - Excerpt: I am not against using AI or an LLM as an assistant. It can find blindspots I have missed, review work done, ask questions that need answering. And while this way of working promoted here could be something where we end up with in the end, I find it utterly baffling to see the wastefulness of this process. If you have 
 
 ### Unclassified — review manually — Other / needs review — Low evidence coverage
 
@@ -511,44 +463,6 @@ Filtered out as weak / generic mentions: 80
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures](https://news.ycombinator.com/item?id=50803539)** — Hacker News comment; 2026-12-08; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: We can build cars and many other products with essentially zero manual input, so now we can think and write software with essentially zero manual input, what’s the difference?
-  - Problem signals: repetitive work
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: How do you know what’s happening? What is happening? People shifting their major out of tech? To what? Will they just do nothing? Where are they going? Do they all become bakers or carpenters? Honestly so far I don’t see much at all changing, people are automating the boring stuff away and can focus a bit more on high 
-
-### Unclassified — review manually — Other / needs review — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Google Play Integrity locks out alternative operating systems](https://news.ycombinator.com/item?id=50779569)** — Hacker News comment; 2026-12-06; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: TL;DR: We should expect government (and others) to have digital systems that work well, and to not need to use paper as a path of last resort.
-  - Problem signals: repetitive work
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: You're writing as if you're disagreeing with me, but I'm not sure you are. Or maybe I'm just misreading your tone. Reducing the capacity of the customer service phone line without picking up the slack elsewhere is obviously a bad thing, since customer needs aren't being fulfilled in that case. I'm not talking about not
-
-### Invoice creation and payment follow-up — Small-business operations — Low evidence coverage
-
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
-- **[Ask HN: Who wants to be hired? (December 2026)](https://news.ycombinator.com/item?id=50739983)** — Hacker News comment; 2026-12-03; evidence 3/10
-  - Possible user context: Not clear from the discussion
-  - Source problem statement: More recently, at Febi.ai, I changed our invoice pipeline so Gemini could process a multi-page invoice in one call.
-  - Problem signals: repetitive work
-  - Workaround: not identified
-  - Buying evidence: none detected
-  - Excerpt: Location: Noida, India (UTC+5:30) Remote: Yes, with flexible overlap for EU or US hours Willing to relocate: No Technologies: Python, LangGraph, FastAPI, PyTorch, MCP, Neo4j, PostgreSQL, Redis Résumé/CV: https://github.com/Ajeetkrup (projects and write-ups) Email: ajeetkrup429@gmail.com I’m looking for applied AI engin
-
-### Unclassified — review manually — Developer workflows — Low evidence coverage
-
-- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
-- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
-
 - **[Intellectual Debt After Generative AI](https://news.ycombinator.com/item?id=50775419)** — Hacker News comment; 2026-12-05; evidence 3/10
   - Possible user context: Not clear from the discussion
   - Source problem statement: A small example, I helped someone setup some message definitions in software that required address specific identifiers that weren't in the database they had.
@@ -575,25 +489,52 @@ Filtered out as weak / generic mentions: 80
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[The Future of Libjpeg-Turbo](https://news.ycombinator.com/item?id=50959014)** — Hacker News comment; 2026-12-18; evidence 3/10
+- **[Superintelligence 1: 72.9M SOTA frontier reasoning language model](https://news.ycombinator.com/item?id=51082256)** — Hacker News comment; 2026-12-28; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: It's been a stressful few months, and I definitely did not mean to sound as if my struggles are unique or more important than anyone else's.
-  - Problem signals: workflow friction
+  - Source problem statement: And the paper shows that normal training fails to develop good internal representations of numbers.
+  - Problem signals: reliability
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: I appreciate all of the support, perspective, and insight, and I sincerely apologize if any of my rants offended anyone. It's been a stressful few months, and I definitely did not mean to sound as if my struggles are unique or more important than anyone else's. Sorry if I bit anyone's head off when they submitted a rep
+  - Excerpt: Correct, LLMs do not internally execute the school algorithm. They use heuristics that are valid in general for any multiplication and enable it to get precise answers for small multiplications but fail to get correct digits in the middle of the output on larger multiplications. > Faith and Fate: Limits of Transformers
 
-### Debugging and error diagnosis — Developer workflows — Low evidence coverage
+### Unclassified — review manually — Other / needs review — Low evidence coverage
 
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Eric Raymond on AI Usage in Open Source](https://news.ycombinator.com/item?id=50951136)** — Hacker News comment; 2026-12-18; evidence 3/10
+- **["Goodbye, World " A funeral for coding](https://news.ycombinator.com/item?id=51073898)** — Hacker News comment; 2026-12-27; evidence 3/10
+  - Possible user context: software developer / engineer
+  - Source problem statement: I do mind an agent making lowest common denominator designs or changing programming paradigms between modules.
+  - Problem signals: repetitive work
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: In the face of change, a sign of maturity is how well you can adapt and even benefit from the change. Many changes have both good and bad effects; worse, there will always be unscrupulous people trying to use change to profit at the expense of other people. That's life. The world will change on a regular basis. Coding 
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Ask HN: What skills do you want to develop or improve in 2027?](https://news.ycombinator.com/item?id=51069033)** — Hacker News comment; 2026-12-27; evidence 3/10
   - Possible user context: Not clear from the discussion
-  - Source problem statement: I also endorse the LLVM project's policy of marking some bug reports as "first issues" to be worked by new programmers with zero or mnimal clanker assistance.
+  - Source problem statement: I realized recently that you pay for a tense environment twice: first in the psychological cost of operating in a painful environment.
   - Problem signals: workflow friction
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: Text copied for those who don't use Twitter === I have a message for all the open-source projects who are refusing to allow use of AI for development and debugging. And for just this once, I'm going to speak fully wielding whatever authority I may have as the father of open source - the guy who wrote down the theory, c
+  - Excerpt: I'd like to get better at putting myself in work situations that are kind. It's my experience that outsized performance can come from either extreme: feelings of intense pressure, with a self-critical inner voice, and overall mood of tension. Or from feelings of play, openness, collaboration, looseness. These dynamics 
+
+### Unclassified — review manually — Other / needs review — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[Business Insider: I manage up to 8 AI agents all day at my startup](https://news.ycombinator.com/item?id=51067069)** — Hacker News comment; 2026-12-26; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: For example in one time I have to solve some microservice error, implement new feature, add new account to another microservice, setup grafana stuff and doing research on new service.
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: Well for me it depends. Sometimes I'm using just 2 agents, and sometimes I'm using much more of them like 5 or 6. This really depends on how much work comes in at the same time. For example in one time I have to solve some microservice error, implement new feature, add new account to another microservice, setup grafana
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -613,13 +554,13 @@ Filtered out as weak / generic mentions: 80
 - Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
 - Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
 
-- **[Programming language that suits me as a 'skilled' hobbyist programmer](https://stackoverflow.com/questions/80022627/programming-language-that-suits-me-as-a-skilled-hobbyist-programmer)** — Stack Overflow question; 2026-12-11; evidence 3/10
-  - Possible user context: software developer / engineer
-  - Source problem statement: tl;dr I find C/C++ too clunky, but Python/JavaScript/whatever give me too little control.
-  - Problem signals: workflow friction
+- **[Flickering Picturebox/Panel](https://stackoverflow.com/questions/80024512/flickering-picturebox-panel)** — Stack Overflow question; 2026-12-24; evidence 3/10
+  - Possible user context: Not clear from the discussion
+  - Source problem statement: I'm trying to draw an overlay upon another control by putting a transparent control on top of another control, layering it so I can draw on the transparent control with a low opacity brush and have it show as a translucent overlay ontop of my lower control the lower control canno…
+  - Problem signals: time waste
   - Workaround: not identified
   - Buying evidence: none detected
-  - Excerpt: tl;dr I find C/C++ too clunky, but Python/JavaScript/whatever give me too little control. What are my options? And/or, do I just need to get good ? The first language I ever learned was Lua, where I cut my teeth trying to make games with the LOVE 2D engine. At school I learned some JavaScript and Python and made a coup
+  - Excerpt: I'm trying to draw an overlay upon another control by putting a transparent control on top of another control, layering it so I can draw on the transparent control with a low opacity brush and have it show as a translucent overlay ontop of my lower control the lower control cannot be altered so I'm trying to go around 
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -633,6 +574,19 @@ Filtered out as weak / generic mentions: 80
   - Workaround: not identified
   - Buying evidence: none detected
   - Excerpt: I’m trying to fine-tune some LLMs that have around 12B parameters or so, but I’m running into an issue where fine-tuning them on sometimes even a single example produces nan grads on GPU (the GPU I have access to is an Nvidia B200, in case that might be relevant). I’ve been able to find a MWE that shows this and is rep
+
+### Unclassified — review manually — Developer workflows — Low evidence coverage
+
+- Family classification: not identified; this item is kept separate to avoid inventing a recurring pattern.
+- Distinct discussion threads: 1; named workarounds: 0; explicit buying signals: 0
+
+- **[OpenAI Plugins MCP Server shows Endpoint unavailable and fails to reconnect/rescan (null app configuration)](https://stackoverflow.com/questions/80024376/openai-plugins-mcp-server-shows-endpoint-unavailable-and-fails-to-reconnect-resc)** — Stack Overflow question; 2026-12-23; evidence 3/10
+  - Possible user context: software developer / engineer
+  - Source problem statement: Has anyone run into this with an approved MCP plugin where the app config looks null, or is there any way to force a refresh from our side before opening a support ticket with OpenAI?
+  - Problem signals: reliability
+  - Workaround: not identified
+  - Buying evidence: none detected
+  - Excerpt: We have an approved OpenAI plugin using an MCP server called flow, and in the developer portal under Plugins, FLOW, MCP it currently shows Needs attention with the endpoint, auth, and domain verification all unavailable. Tools and server instructions are still showing as not published from 12 days ago. The portal messa
 
 ### Unclassified — review manually — Developer workflows — Low evidence coverage
 
@@ -666,8 +620,8 @@ No direct buying-language patterns were detected in the selected candidate threa
 
 ## Collection status
 
-- Hacker News: 240 recent records across 114 threads; 8 successful queries
-- Stack Overflow: 13 recent records across 13 threads; 4 successful queries; API quota remaining: 296
+- Hacker News: 238 recent records across 110 threads; 8 successful queries
+- Stack Overflow: 15 recent records across 15 threads; 4 successful queries; API quota remaining: 298
 
 No source-fetch errors were recorded.
 
@@ -699,14 +653,9 @@ No source-fetch errors were recorded.
 
 Limited public GitHub matches for specific problem families. This is not a complete competitor search. Stars are not users, customers, product quality, or revenue.
 
-Families searched: 3 · Successful searches: 3 · Matches: 0
+Families searched: 2 · Successful searches: 2 · Matches: 0
 
 ### Manual data transfer between tools
-
-No relevant repository returned by this limited search.
-
-
-### Spreadsheet and CSV data cleanup
 
 No relevant repository returned by this limited search.
 
